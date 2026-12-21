@@ -278,11 +278,8 @@ function initReplay() {
   slider.max = String(sliderMax());
   const label = () => { $('replay-label').textContent = `Showing: ${fmtDateLong(replay.state().date)}`; };
   toggle.addEventListener('click', () => replay.setOn(!replay.state().on));
-  let raf = 0;
-  slider.addEventListener('input', () => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => replay.setIndex(slider.value));
-  });
+  // recomputing 8 spots is cheap, so update on every input event (no rAF: it stalls in background tabs)
+  slider.addEventListener('input', () => { if (Number(slider.value) !== replay.state().index) replay.setIndex(slider.value); });
   replay.onChange((s) => {
     toggle.setAttribute('aria-pressed', String(s.on));
     bar.hidden = !s.on;
@@ -306,6 +303,12 @@ function renderDebug() {
 function initDebug() {
   if (!state.debug) return;
   $('debug').hidden = false;
+  $('debug-toggle').addEventListener('click', () => {
+    const body = $('debug-body');
+    body.hidden = !body.hidden;
+    $('debug-toggle').setAttribute('aria-expanded', String(!body.hidden));
+  });
+  if (window.innerWidth < 768) $('debug-toggle').click(); // start collapsed on phones
   $('debug-heat').addEventListener('click', () => {
     state.heatSim = !state.heatSim;
     $('debug-heat').textContent = state.heatSim ? 'Stop heat wave' : 'Simulate heat wave';

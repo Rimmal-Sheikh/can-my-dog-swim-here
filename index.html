@@ -105,13 +105,15 @@
 
     <!-- Debug panel (?debug=1) -->
     <aside id="debug" class="debug no-print" aria-label="Debug panel" hidden>
-      <strong>Debug</strong>
-      <div id="debug-info"></div>
-      <div class="debug-btns">
-        <button id="debug-heat" type="button" class="btn">Simulate heat wave</button>
-        <button id="debug-clear" type="button" class="btn">Clear my reports</button>
+      <button id="debug-toggle" type="button" class="debug-toggle" aria-expanded="true" aria-controls="debug-body">Debug</button>
+      <div id="debug-body">
+        <div id="debug-info"></div>
+        <div class="debug-btns">
+          <button id="debug-heat" type="button" class="btn">Simulate heat wave</button>
+          <button id="debug-clear" type="button" class="btn">Clear my reports</button>
+        </div>
+        <pre id="debug-status"></pre>
       </div>
-      <pre id="debug-status"></pre>
     </aside>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
