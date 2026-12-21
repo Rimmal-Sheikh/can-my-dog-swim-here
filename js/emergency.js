@@ -20,7 +20,7 @@ export function initEmergency(contextFn) {
   $('em-copy').addEventListener('click', async () => {
     const text = vetSentence(getContext());
     const btn = $('em-copy');
-    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied ✓'; }
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
     catch {
       // fallback: select the sentence so the user can copy it
       const r = document.createRange(); r.selectNodeContents($('em-vet-text'));

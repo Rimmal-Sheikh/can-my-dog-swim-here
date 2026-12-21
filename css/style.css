@@ -1,13 +1,30 @@
 /* Can My Dog Swim Here? — mobile first (390 px), then desktop.
-   Colour is reserved for status. Chrome is white / near-black / light grey. */
+
+   Brand "Lakeside": lake-ink navy, sun-faded paper, tennis-ball yellow-green, caramel fur, lake blue.
+   Rules: red / orange / amber / grey belong to the status tiers only. Brand colours never sit on
+   the map, and nothing green-ish ever means "safe" (the ball colour is only for actions and focus).
+   Signature motif: the wave line (top bar edge, dividers, grip, status blocks). */
 
 :root {
-  --ink: #111827;
-  --ink-2: #374151;
-  --muted: #4b5563;
-  --line: #d1d5db;
-  --bg: #ffffff;
-  --bg-2: #f3f4f6;
+  /* brand palette */
+  --lake-ink: #0B2E3F;
+  --paper: #FBF6EA;
+  --paper-2: #F2EAD6;
+  --ball: #D4EE4A;
+  --ball-tint: #EEF7C4;
+  --fur: #C8834A;
+  --lake: #2F7FA8;
+  --link: #1F5F87;
+  /* semantic */
+  --ink: var(--lake-ink);
+  --ink-2: #2C4A5A;
+  --muted: #4A6372;
+  --line: #E1D5BB;
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --display: "Bricolage Grotesque", ui-rounded, var(--font);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 3q3-3 6 0t6 0 6 0 6 0' fill='none' stroke='%23D6C7A6' stroke-width='1.6'/%3E%3C/svg%3E");
+  --wave-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'%3E%3Cpath d='M0 3q3-3 6 0t6 0 6 0 6 0' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.6'/%3E%3C/svg%3E");
   --sos: #b91c1c;
   --sos-dark: #7f1d1d;
   --focus: #2563eb;
@@ -324,11 +341,172 @@ button, .btn, a.btn { -webkit-tap-highlight-color: transparent; touch-action: ma
 
 .noscript { position: fixed; inset: auto 0 0 0; background: #fff; padding: 16px; z-index: 5000; }
 
+
+/* =====================================================================
+   BRAND LAYER — "Lakeside"
+   ===================================================================== */
+a { color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ball); }
+::selection { background: var(--ball); color: var(--ink); }
+
+.wordmark, .card-title, .status-word, .section h3, .em-title, .sign-title, .sign-brand,
+.replay-label, .legend-toggle, .spot-list .sl-name, .report-form legend { font-family: var(--display); font-optical-sizing: auto; }
+
+/* --- Top bar: lake-ink with a wave for a bottom edge --- */
+.topbar {
+  background: rgba(11,46,63,.95); color: var(--paper);
+  box-shadow: 0 10px 30px rgba(11,46,63,.18);
+}
+.topbar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 8px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 0h24v4q-3 4-6 0t-6 0-6 0-6 0Z' fill='%230B2E3F' fill-opacity='.95'/%3E%3C/svg%3E") repeat-x;
+  background-size: 24px 8px;
+}
+.topbar :focus-visible { outline-color: var(--ball); box-shadow: none; }
+.brand { color: var(--paper); gap: 10px; }
+.brand-mark { flex: none; border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); }
+.wordmark { font-size: 19px; font-weight: 800; line-height: .98; letter-spacing: -0.025em; }
+.wordmark > span { display: block; }
+.wordmark em { font-style: normal; color: var(--ball); }
+.leaflet-top { top: calc(var(--topbar-h) + 8px); }
+
+.topbar .chip-btn, .topbar .icon-btn {
+  background: rgba(251,246,234,.08); color: var(--paper);
+  border: 1.5px solid rgba(251,246,234,.32); font-weight: 650;
+}
+.topbar .chip-btn:hover, .topbar .icon-btn:hover { background: rgba(251,246,234,.16); }
+.topbar .chip-btn[aria-pressed="true"] { background: var(--ball); color: var(--ink); border-color: var(--ball); }
+.topbar .chip-btn[aria-pressed="true"]:hover { background: #E0F46E; }
+.ic { flex: none; }
+
+.search input {
+  background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%234A6372' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 14px center;
+  padding-left: 40px; color: var(--ink); border: 0; font-weight: 500;
+}
+.search input::placeholder { color: #6B7F8A; }
+.search input:focus { background-color: #fff; box-shadow: 0 0 0 3px var(--ball); outline: none; }
+.search-results {
+  background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 4px 0 var(--ink), 0 16px 32px rgba(11,46,63,.25);
+}
+.search-results li[aria-selected="true"], .search-results li:hover { background: var(--paper-2); }
+.search-results .sr-city { display: inline-flex; align-items: center; gap: 4px; }
+.search-results .ic { width: 14px; height: 14px; }
+
+.replay-bar { border-top-color: rgba(251,246,234,.16); }
+.replay-label { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.replay-bar input[type=range] { accent-color: var(--ball); }
+.replay-ends { color: rgba(251,246,234,.7); }
+
+/* --- Sticker buttons: ink outline + a solid "lip" that presses flat --- */
+.btn {
+  background: #FFFDF7; color: var(--ink); border: 2px solid var(--ink); border-radius: 14px;
+  box-shadow: 0 3px 0 var(--ink); font-weight: 700;
+  transition: transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .15s cubic-bezier(.2,.8,.2,1), background-color .15s;
+}
+.btn:hover { background: #fff; }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); transition-duration: 50ms; }
+.btn-primary, .card-actions .btn:first-child, .report-form button[type=submit] { background: var(--ball); color: var(--ink); border-color: var(--ink); }
+.btn-primary:hover, .card-actions .btn:first-child:hover, .report-form button[type=submit]:hover { background: #E0F46E; }
+.card-actions { border-top: 0; background: var(--wave) repeat-x top / 24px 6px; padding-top: 18px; gap: 10px; }
+.card-actions .btn { border-radius: 14px; justify-content: flex-start; padding: 0 16px; gap: 10px; }
+
+/* --- Sheet: sun-faded paper --- */
+.sheet {
+  background: rgba(251,246,234,.97); color: var(--ink);
+  box-shadow: 0 -12px 40px rgba(11,46,63,.22), inset 0 1px 0 #fff;
+  border-radius: 24px 24px 0 0;
+}
+.grip {
+  width: 36px; height: 8px; margin-left: -18px; top: 10px; border-radius: 0; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8' viewBox='0 0 36 8'%3E%3Cpath d='M2 4q4-4 8 0t8 0 8 0 8 0' fill='none' stroke='%230B2E3F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center;
+}
+.sheet.dragging .grip { opacity: 1; width: 36px; margin-left: -18px; background-color: transparent; }
+.sheet-close { background: var(--paper-2); color: var(--ink); font-weight: 600; }
+
+.card-title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 4px; }
+.card-meta { font-size: 12.5px; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+
+.status-block {
+  border-radius: 20px; padding: 16px 18px 28px;
+  background-image: var(--wave-light); background-repeat: repeat-x; background-size: 24px 6px; background-position: left 0 bottom 11px;
+  box-shadow: 0 2px 0 rgba(11,46,63,.12);
+}
+.status-word { font-size: 2rem; letter-spacing: -0.035em; gap: 12px; }
+.status-icon { width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.2); display: inline-grid; place-items: center; flex: none; }
+.status-icon .ic { width: 28px; height: 28px; stroke-width: 2.2; }
+.status-headline { font-weight: 750; font-size: 1.05rem; }
+
+.reason { color: var(--ink-2); }
+.section { border-top: 0; background: var(--wave) repeat-x top / 24px 6px; padding: 18px 0 12px; }
+.section h3 { font-size: 1.1rem; font-weight: 750; letter-spacing: -0.015em; color: var(--ink); }
+.meter span { height: 12px; border-radius: 999px; background: var(--paper-2); border: 1.5px solid var(--line); }
+.meter span.on { background: #d97706; border-color: #92400e; }
+.tag-sim { background: #DCEBF3; color: var(--link); border: 1px solid #9CC3D9; }
+.tag-current { background: var(--ink); color: var(--paper); border: 0; }
+.records li::marker, .tips li::marker { color: var(--fur); font-weight: 800; }
+.after-report { background: var(--ball-tint); border: 2px solid var(--ink); border-radius: 14px; }
+.card-foot { color: var(--muted); }
+
+.spot-list li + li { border-top: 0; background: var(--wave) repeat-x top / 24px 6px; }
+.spot-list button:hover { background: var(--paper-2); }
+.spot-list .sl-name { font-size: 1.05rem; font-weight: 750; letter-spacing: -0.015em; }
+.badge { display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 0 rgba(11,46,63,.18); }
+.badge .ic { width: 14px; height: 14px; stroke-width: 2.4; }
+
+.report-form textarea { border: 2px solid var(--line); background: #FFFDF7; border-radius: 12px; }
+.report-form textarea:focus { border-color: var(--ink); }
+.check input { accent-color: var(--ink); }
+
+/* --- Legend: a sticker on the map --- */
+.legend {
+  background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 3px 0 var(--ink), 0 10px 24px rgba(11,46,63,.18);
+}
+.legend-toggle { font-size: 15px; font-weight: 750; }
+.swatch { width: 24px; height: 24px; border: 0; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.18); }
+.swatch .ic { width: 14px; height: 14px; stroke-width: 2.6; }
+
+/* --- Map chrome --- */
+.leaflet-bar { border: 2px solid var(--ink) !important; box-shadow: 0 3px 0 var(--ink) !important; border-radius: 12px !important; }
+.leaflet-bar a { background: var(--paper) !important; color: var(--ink) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.leaflet-bar a:hover { background: #fff !important; }
+.leaflet-container .leaflet-control-attribution { background: rgba(251,246,234,.85); }
+.map { background: #E8E4DA; }
+/* Calm, warm basemap so status colours carry the map. Only the tiles are filtered, never the spots. */
+.leaflet-tile-pane { filter: saturate(.5) sepia(.14) brightness(1.04) contrast(.94); }
+
+/* --- Emergency button --- */
+.sos-btn {
+  border: 3px solid var(--paper); box-shadow: 0 4px 0 #5f1111, 0 10px 24px rgba(127,29,29,.35);
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.01em;
+}
+.sos-btn:active { transform: translateY(3px) scale(.97); box-shadow: 0 1px 0 #5f1111, 0 4px 10px rgba(127,29,29,.35); }
+
+/* --- Toast --- */
+.toast { background: rgba(11,46,63,.95); color: var(--paper); border: 2px solid var(--ball); }
+
+/* --- Emergency screen --- */
+.em-title { font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-size: 1.6rem; }
+.em-call, .em-btn { border-radius: 14px; box-shadow: 0 3px 0 rgba(0,0,0,.28); background: var(--paper); }
+.em-call:active, .em-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+.em-close { background: var(--ink); border-color: var(--paper); border-radius: 16px; font-family: var(--display); }
+
+/* --- Printable sign --- */
+.sign-brand { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 12px; }
+.sign-mark { flex: none; }
+.sign-title { text-transform: uppercase; letter-spacing: -0.01em; font-weight: 800; }
+.sign-warn { width: 1em; height: 1em; vertical-align: -0.12em; stroke-width: 2.4; }
+.sign-view .btn { display: inline-flex; }
+
 /* ---------- Desktop ---------- */
 @media (min-width: 768px) {
   .brand { font-size: 21px; }
+  .wordmark { font-size: 22px; }
+  .wordmark > span { display: inline; }
   .sheet { left: auto; right: 16px; bottom: 16px; width: 430px; border-radius: 22px; max-height: calc(100vh - var(--topbar-h) - 32px);
-           box-shadow: 0 20px 60px rgba(0,0,0,.22), 0 2px 6px rgba(0,0,0,.06), var(--mat-edge); }
+           border-radius: 24px; border: 2px solid var(--ink);
+           box-shadow: 0 4px 0 var(--ink), 0 24px 60px rgba(11,46,63,.25); }
   .sheet-grip .grip { display: none; }
   .sheet-body { padding-bottom: 110px; }
   .search { max-width: 460px; }
@@ -350,16 +528,20 @@ button, .btn, a.btn { -webkit-tap-highlight-color: transparent; touch-action: ma
 }
 @media (prefers-reduced-transparency: reduce) {
   .topbar, .sheet, .legend, .search-results, .toast, .leaflet-bar a { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  .topbar, .sheet, .legend, .search-results, .leaflet-bar a { background: #fff !important; }
-  .toast { background: var(--ink); }
+  .topbar, .toast { background: var(--ink) !important; }
+  .sheet, .legend, .search-results { background: var(--paper) !important; }
 }
 @media (prefers-contrast: more) {
-  .topbar, .sheet, .legend, .search-results { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; border: 2px solid #000; }
-  .chip-btn, .icon-btn, .btn, .search input { border: 2px solid #000; }
-  .grip { background: #000; }
+  .topbar { background: #000; }
+  .sheet, .legend, .search-results { background: #fff; border: 2px solid #000; }
+  .topbar .chip-btn, .topbar .icon-btn { border: 2px solid #fff; background: #000; }
+  .search input { box-shadow: inset 0 0 0 2px #000; }
+  .grip { opacity: 1; }
+  .card-meta, .caption, .reason { color: #000; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .topbar, .sheet, .legend, .search-results { background: #fff; }
+  .topbar { background: var(--ink); }
+  .sheet { background: var(--paper); }
 }
 
 /* ---------- Print: only the sign ---------- */
@@ -377,3 +559,6 @@ button, .btn, a.btn { -webkit-tap-highlight-color: transparent; touch-action: ma
   .sign-rules { font-size: 15pt; }
   .sign-foot { font-size: 15pt; }
 }
+
+/* Containers that receive programmatic focus (tabindex=-1) don't get the control focus ring. */
+[tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }

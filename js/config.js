@@ -1,6 +1,8 @@
 // ALL thresholds, colours, copy strings and dates live here.
 // Product rule: there is no "safe" tier. The lowest tier is "No reports".
 
+import { icon } from './icons.js';
+
 export const APP_NAME = 'Can My Dog Swim Here?';
 
 // Set this to the deployed URL (e.g. "https://yourname.github.io/can-my-dog-swim-here/")
@@ -25,28 +27,28 @@ export const TIER_ORDER = ['Danger', 'Warning', 'Caution', 'Bloom conditions', '
 // text colours chosen for WCAG AA (>= 4.5:1) against each fill; checked by tests.
 export const TIERS = {
   'Danger': {
-    color: '#7f1d1d', stroke: '#450a0a', text: '#ffffff', icon: '⛔',
+    color: '#7f1d1d', stroke: '#450a0a', text: '#ffffff', icon: icon('stop'),
     headline: 'Stay out',
     body: 'Official Danger advisory. Keep your dog away from the water and the shore.',
   },
   'Warning': {
-    color: '#dc2626', stroke: '#7f1d1d', text: '#ffffff', icon: '⚠️',
+    color: '#dc2626', stroke: '#7f1d1d', text: '#ffffff', icon: icon('warn'),
     headline: 'Keep your dog out',
     body: 'Official Warning advisory. Keep your dog out of the water and away from scum.',
   },
   'Caution': {
     // white on #ea580c is only 3.6:1, so near-black is used (5.0:1).
-    color: '#ea580c', stroke: '#9a3412', text: '#111827', icon: '⚠️',
+    color: '#ea580c', stroke: '#9a3412', text: '#111827', icon: icon('flag'),
     headline: 'Bloom reported here',
     body: 'Keep your dog out until it clears.',
   },
   'Bloom conditions': {
-    color: '#d97706', stroke: '#92400e', text: '#111827', icon: '🌡️',
+    color: '#d97706', stroke: '#92400e', text: '#111827', icon: icon('sun'),
     headline: 'Conditions favour blooms this week',
     body: "Look carefully. Keep your dog from drinking the water or eating anything on the shore.",
   },
   'No reports': {
-    color: '#6b7280', stroke: '#374151', text: '#ffffff', icon: 'ℹ️',
+    color: '#6b7280', stroke: '#374151', text: '#ffffff', icon: icon('eye'),
     headline: 'No reports here',
     body: "That doesn't mean safe. Look before your dog goes in.",
   },

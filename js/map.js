@@ -124,9 +124,8 @@ export function showYou(lat, lng) {
 export function renderLegend(listEl, toggleBtn) {
   listEl.innerHTML = TIER_ORDER.map((tier) => {
     const t = TIERS[tier];
-    return `<li><span class="swatch" style="background:${t.color};border-color:${t.stroke}" aria-hidden="true"></span>
-      <span aria-hidden="true">${t.icon}</span> ${tier}</li>`;
-  }).join('') + '<li><span class="legend-note">No reports ≠ safe. Always look first.</span></li>';
+    return `<li><span class="swatch" style="background:${t.color};color:${t.text}" aria-hidden="true">${t.icon}</span> ${tier}</li>`;
+  }).join('') + '<li><span class="legend-note">No reports doesn\'t mean safe. Always look first.</span></li>';
   const collapse = (collapsed) => {
     listEl.hidden = collapsed;
     toggleBtn.setAttribute('aria-expanded', String(!collapsed));

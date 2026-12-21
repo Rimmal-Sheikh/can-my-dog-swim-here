@@ -109,6 +109,23 @@ Rehearsal URL: `http://localhost:8000/?sim=1&debug=1`. Before each run, press "C
 6. Tap the red "My dog went in" button → emergency steps with tap-to-call numbers.
 7. Open Lake Chabot → "Print a warning sign" → print preview with QR. Hold up a pre-printed copy (print it from `?spot=lake-chabot&sign=1` on the deployed site) and scan it live.
 
+## Brand ("Lakeside")
+
+| Token | Hex | Used for |
+|---|---|---|
+| Lake ink | `#0B2E3F` | Top bar, text, outlines, the sticker-button "lip" |
+| Paper | `#FBF6EA` | Sheets, cards, legend |
+| Tennis ball | `#D4EE4A` | Main actions, focus rings, "Replay" when on. **Never a status.** |
+| Caramel | `#C8834A` | The dog in the logo, list markers |
+| Lake blue | `#2F7FA8` | Water in the logo, rain drops in the chart |
+
+- **Status colours belong to status.** Red, orange, amber and grey only ever mean an advisory tier, and nothing green-ish ever means "safe".
+- **Type:** Bricolage Grotesque (Google Fonts) for headings and the wordmark; the system font for body text.
+- **Signature motif:** the wave line. It's the top bar's bottom edge, the section dividers, the sheet grip and the line along the bottom of each status block.
+- **Logo:** a dog's head just above the water on a tennis-ball badge (`favicon.svg`; inlined in `index.html`).
+- **Icons:** one 24 px line set in `js/icons.js`. No emoji; a test checks the card for them.
+- **Map:** OpenStreetMap tiles, desaturated and warmed with a CSS filter on the tile layer only, so the status colours carry the map.
+
 ## Data sources
 
 - California State Water Board, Surface Water – Freshwater Harmful Algal Blooms, "FHAB Bloom Reports CSV", export of 18 Dec 2026 (data.ca.gov): https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec

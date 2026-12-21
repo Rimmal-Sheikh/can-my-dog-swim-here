@@ -373,3 +373,15 @@ test('matchSpot honours an optional osmExclude pattern', async () => {
   assert.equal(matchSpot('Lake Merritt', spots), 'lake-merritt');
   assert.equal(matchSpot('Lake Merritt-Oakland Estuary Channel', spots), null);
 });
+
+test('brand: tier icons are the SVG icon set and the card has no emoji', async () => {
+  const { renderCard, miniChart } = await import('../js/panel.js');
+  for (const t of Object.values(TIERS)) assert.match(t.icon, /^<svg class="ic/);
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}]/u;
+  const spot = { id: 'x', name: 'Test Pond', city: 'Town', waterType: 'pond' };
+  const status = { tier: 'Bloom conditions', reason: 'r', kind: 'weather', weather: { score: 3, reasons: ['Avg high 90°F this week'] } };
+  const days = Array.from({ length: 7 }, (_, i) => ({ date: `2026-07-0${i + 1}`, tmaxF: 90, rainIn: i === 2 ? 0.2 : 0 }));
+  const html = renderCard(spot, status, { days, simulated: false, source: 'Open-Meteo' }, { asOf: '2026-07-07', weatherState: 'ok', advisories: [] });
+  assert.ok(!emoji.test(html), html.match(emoji)?.[0]);
+  assert.ok(!emoji.test(miniChart(days)));
+});

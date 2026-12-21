@@ -1,6 +1,7 @@
 // Bottom sheet: status card, report form and list view.
 import { TIERS, TIER_ORDER, COPY, COMMUNITY, WEATHER } from './config.js';
 import { fmtDate, currentAdvisories } from './status.js';
+import { icon } from './icons.js';
 import { createSpring, project, rubberband, nearest, velocityFrom } from './spring.js';
 
 const $ = (id) => document.getElementById(id);
@@ -181,7 +182,7 @@ export function renderCard(spot, status, wx, opts) {
   <h2 class="card-title" id="card-title">${esc(spot.name)}</h2>
   <p class="card-meta">${esc(spot.city)} · ${cap(esc(spot.waterType))}</p>
 
-  <div class="status-block" style="background:${t.color};color:${t.text}">
+  <div class="status-block" style="background-color:${t.color};color:${t.text}">
     <p class="status-word"><span class="status-icon" aria-hidden="true">${t.icon}</span>${esc(status.tier)}</p>
     <p class="status-headline">${esc(t.headline)}</p>
     <p class="status-body">${esc(t.body)}</p>
@@ -206,9 +207,9 @@ export function renderCard(spot, status, wx, opts) {
   </div>
 
   <div class="card-actions">
-    <button class="btn" type="button" data-action="report">🔎 I see scum here</button>
-    <button class="btn" type="button" data-action="sign">🖨 Print a warning sign</button>
-    <button class="btn" type="button" data-action="share">🔗 Share</button>
+    <button class="btn" type="button" data-action="report">${icon('search')} I see scum here</button>
+    <button class="btn" type="button" data-action="sign">${icon('sign')} Print a warning sign</button>
+    <button class="btn" type="button" data-action="share">${icon('share')} Share</button>
   </div>
   <p class="card-foot">${COPY.footer}</p>`;
 }
@@ -272,10 +273,10 @@ export function miniChart(days) {
     const rainy = d.rainIn >= WEATHER.rainyDayIn;
     const dow = wd[new Date(`${d.date}T12:00:00Z`).getUTCDay()];
     return `
-      <rect x="${x}" y="${top}" width="${bw}" height="${H - padB - top}" rx="3" fill="${hot ? '#d97706' : '#9ca3af'}"/>
-      <text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="11" fill="#111827">${Math.round(d.tmaxF)}°</text>
-      ${rainy ? `<text x="${x + bw / 2}" y="${top - 16}" text-anchor="middle" font-size="12">💧</text>` : ''}
-      <text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="11" fill="#4b5563">${dow}</text>`;
+      <rect x="${x}" y="${top}" width="${bw}" height="${H - padB - top}" rx="3" fill="${hot ? '#d97706' : '#B9C7CF'}"/>
+      <text x="${x + bw / 2}" y="${top - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#0B2E3F">${Math.round(d.tmaxF)}°</text>
+      ${rainy ? `<path transform="translate(${x + bw / 2 - 5} ${top - 27}) scale(.42)" d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z" fill="#2F7FA8"/>` : ''}
+      <text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="11" fill="#4A6372">${dow}</text>`;
   }).join('');
   const label = days.map((d) => `${fmtDate(d.date)}: ${Math.round(d.tmaxF)}°F${d.rainIn >= WEATHER.rainyDayIn ? `, ${d.rainIn} in rain` : ''}`).join('; ');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily highs: ${esc(label)}">
@@ -292,7 +293,7 @@ export function renderReportForm(spot, asOfLabel) {
   <form class="report-form" id="report-form" novalidate>
     <fieldset>
       <legend>Photo (optional, stays on this device)</legend>
-      <label class="btn file-label" for="report-photo">📷 Add a photo</label>
+      <label class="btn file-label" for="report-photo">${icon('camera')} Add a photo</label>
       <input id="report-photo" class="visually-hidden" type="file" accept="image/*" capture="environment">
       <img id="report-preview" class="photo-preview" alt="Photo preview" hidden>
     </fieldset>
