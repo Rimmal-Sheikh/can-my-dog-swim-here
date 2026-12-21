@@ -73,6 +73,8 @@ export function colourSpots(statusById) {
   }
 }
 
+export function invalidateMap() { if (map) map.invalidateSize(); }
+
 export function flyToSpot(spot) {
   if (!map) return;
   const layers = layersBySpot.get(spot.id) || [];
