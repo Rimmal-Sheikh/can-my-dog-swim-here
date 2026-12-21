@@ -4,7 +4,7 @@ A mobile-first web app that tells dog owners in California's East Bay (Alameda a
 
 **The app never says "safe".** The lowest status is "No reports", always paired with "That doesn't mean safe. Look before your dog goes in."
 
-**All advisories are real.** They come from the California State Water Board's bloom reports (exported 18 Dec 2026) and from the East Bay Regional Park District's posted advisories (checked 20 Dec 2026, Pacific time). The app covers 24 East Bay water bodies. Each card lists the official records behind its status, with record numbers and links.
+**All advisories are real.** They come from the California State Water Board's bloom reports (exported 18 Dec 2026) and from the East Bay Regional Park District's posted advisories (checked 21 Dec 2026, Pacific time). The app covers 24 East Bay water bodies. Each card lists the official records behind its status, with record numbers and links.
 
 ---
 
@@ -91,7 +91,7 @@ Each spot has `history`, `historySource` and `advisories`. Each advisory record 
 **Where the records come from**
 
 1. **State Water Board bloom reports.** `scripts/csv-to-status.mjs` reads the CSV, keeps Alameda and Contra Costa rows, and matches them to spots with the `MATCHERS` table in the script. The tier is the recommended advisory. If none was recommended, it's the advisory sign the reporter saw posted. Labels like "General awareness" become non-tier records.
-2. **East Bay Regional Park District postings.** These were copied by hand from https://ebparks.org/natural-resources/water-quality/blue-green-algae as a snapshot (`"scope": "all"`, `"checked": "2026-12-20"`). A snapshot replaces every older record for that spot.
+2. **East Bay Regional Park District postings.** These were copied by hand from https://ebparks.org/natural-resources/water-quality/blue-green-algae as a snapshot (`"scope": "all"`, `"checked": "2026-12-21"`). A snapshot replaces every older record for that spot.
 
 **How records combine** (in `currentAdvisories()` in `js/status.js`). State records rarely have end dates, so the app follows the state map's logic:
 - Within one case (`location`), the newest record replaces older ones. A "None" record clears the case.
@@ -160,7 +160,7 @@ Rehearsal URL: `http://localhost:8000/?sim=1&debug=1`. Before each run, press "C
 
 - California State Water Board, Surface Water – Freshwater Harmful Algal Blooms, "FHAB Bloom Reports CSV", export of 18 Dec 2026 (data.ca.gov): https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec
 - California HABs portal: https://mywaterquality.ca.gov/habs/ (report a bloom: https://mywaterquality.ca.gov/habs/bloom-report/, hotline 1-844-729-6466)
-- East Bay Regional Park District, blue-green algae (posted advisories checked 20 Dec 2026): https://ebparks.org/natural-resources/water-quality/blue-green-algae
+- East Bay Regional Park District, blue-green algae (posted advisories checked 21 Dec 2026): https://ebparks.org/natural-resources/water-quality/blue-green-algae
 - Weather: Open-Meteo (https://open-meteo.com/), forecast and historical archive APIs
 - Map tiles and water body outlines: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
 - Emergency guidance: Cornell Riney Canine Health Center, WSU Veterinary Hospital, CDC (harmful algal blooms and pets)
