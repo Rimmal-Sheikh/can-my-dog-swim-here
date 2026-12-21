@@ -19,7 +19,7 @@ const state = {
   weather: {},         // spotId -> { days, simulated, source } | null
   weatherState: {},    // spotId -> 'ok' | 'loading' | 'unavailable'
   view: null,          // { type: 'card'|'report'|'list', spotId?, afterReport? }
-  heatSim: false,
+  heatSim: params.get('sim') === '1',   // ?sim=1 starts with simulated heat-wave weather (demo rehearsal)
   userLoc: null,
   debug: params.get('debug') === '1',
 };
@@ -55,7 +55,12 @@ async function refreshWeather() {
   const live = !replay.state().on;
   const pending = [];
   state.spots.forEach((spot, i) => {
-    if (state.heatSim) {
+    if (state.heatSim && !live) {
+      // replay: the deterministic synthetic summer (hot, dry spell 14-28 Jul), labelled "Simulated weather"
+      state.weather[spot.id] = replayWeather(spot.id, i, date, { forceSynthetic: true });
+      state.weatherState[spot.id] = 'ok';
+    } else if (state.heatSim) {
+      // live: 7 hot, dry synthetic days ending today
       state.weather[spot.id] = { days: heatWaveWindow(date, i), simulated: true, source: 'Simulated heat wave' };
       state.weatherState[spot.id] = 'ok';
     } else if (!live) {
@@ -300,6 +305,7 @@ function renderDebug() {
 function initDebug() {
   if (!state.debug) return;
   $('debug').hidden = false;
+  if (state.heatSim) $('debug-heat').textContent = 'Stop heat wave';
   $('debug-heat').addEventListener('click', () => {
     state.heatSim = !state.heatSim;
     $('debug-heat').textContent = state.heatSim ? 'Stop heat wave' : 'Simulate heat wave';
