@@ -6,7 +6,7 @@ export const APP_NAME = 'Can My Dog Swim Here?';
 // Set this to the deployed URL (e.g. "https://yourname.github.io/can-my-dog-swim-here/")
 // so printed QR codes point at the live site even when printed from localhost.
 // Empty = use the address the page is currently served from.
-export const PUBLIC_URL = '';
+export const PUBLIC_URL = 'https://rimmal-sheikh.github.io/can-my-dog-swim-here/';
 
 export const MAP = {
   center: [37.72, -122.05],
