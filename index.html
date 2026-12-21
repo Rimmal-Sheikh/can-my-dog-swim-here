@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Can My Dog Swim Here?</title>
+  <meta name="description" content="Toxic blue-green algae risk for dogs at East Bay lakes, ponds and lagoons.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#search-input">Skip to search</a>
+
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <h1 class="brand">
+          <svg class="brand-dog" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true" focusable="false">
+            <!-- simple original dog: round head, floppy ears, nose -->
+            <ellipse cx="11" cy="20" rx="6" ry="11" fill="#8b5e34" transform="rotate(18 11 20)"/>
+            <ellipse cx="37" cy="20" rx="6" ry="11" fill="#8b5e34" transform="rotate(-18 37 20)"/>
+            <circle cx="24" cy="25" r="14" fill="#d9a066"/>
+            <ellipse cx="24" cy="32" rx="8" ry="6" fill="#f3d3a8"/>
+            <circle cx="18.5" cy="22" r="2.2" fill="#1f2937"/>
+            <circle cx="29.5" cy="22" r="2.2" fill="#1f2937"/>
+            <ellipse cx="24" cy="29" rx="3.2" ry="2.3" fill="#1f2937"/>
+            <path d="M21 33 q3 3 6 0" stroke="#1f2937" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M4 44 q5 -3 10 0 t10 0 t10 0 t10 0" stroke="#0284c7" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Can My Dog Swim Here?</span>
+        </h1>
+        <button id="replay-toggle" class="chip-btn" type="button" aria-pressed="false">
+          <span aria-hidden="true">⏱</span> Replay summer 2026
+        </button>
+      </div>
+
+      <div class="topbar-row search-row">
+        <div class="search" role="search">
+          <label for="search-input" class="visually-hidden">Search a lake, pond or park</label>
+          <input id="search-input" type="search" placeholder="Search a lake, pond or park" autocomplete="off"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results">
+          <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+        </div>
+        <button id="near-me" class="icon-btn" type="button" aria-label="Near me: find the nearest water to my location">
+          <span aria-hidden="true">◎</span><span class="btn-label">Near me</span>
+        </button>
+        <button id="list-toggle" class="icon-btn" type="button" aria-label="List view of all spots">
+          <span aria-hidden="true">☰</span><span class="btn-label">List</span>
+        </button>
+      </div>
+
+      <div id="replay-bar" class="replay-bar" hidden>
+        <label for="replay-slider" id="replay-label" class="replay-label">Showing: —</label>
+        <input id="replay-slider" type="range" min="0" max="61" step="1" value="0" aria-describedby="replay-label">
+        <div class="replay-ends" aria-hidden="true"><span>1 Jul</span><span>31 Aug</span></div>
+      </div>
+    </header>
+
+    <main id="map" class="map" aria-label="Map of East Bay lakes and ponds coloured by algae status"></main>
+
+    <section id="legend" class="legend" aria-label="Map legend">
+      <button id="legend-toggle" class="legend-toggle" type="button" aria-expanded="true" aria-controls="legend-body">Legend</button>
+      <ul id="legend-body" class="legend-body"></ul>
+    </section>
+
+    <!-- Bottom sheet: status card, report form, list view -->
+    <section id="sheet" class="sheet" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-grip" id="sheet-grip">
+        <span class="grip" aria-hidden="true"></span>
+        <button id="sheet-close" class="sheet-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="sheet-body" class="sheet-body" tabindex="-1"></div>
+    </section>
+
+    <!-- Printable sign -->
+    <section id="sign-view" class="sign-view" aria-label="Printable warning sign" hidden>
+      <div class="sign-actions no-print">
+        <button id="sign-back" type="button" class="btn">← Back</button>
+        <button id="sign-print" type="button" class="btn btn-primary">Print</button>
+      </div>
+      <article class="sign" id="sign">
+        <h2 class="sign-title">⚠ TOXIC ALGAE CAN KILL DOGS</h2>
+        <p class="sign-sub">Check before your dog swims or drinks.</p>
+        <p class="sign-spot" id="sign-spot"></p>
+        <div class="sign-qr" id="sign-qr" aria-label="QR code"></div>
+        <p class="sign-scan">Scan for the live status of this water.</p>
+        <ul class="sign-rules">
+          <li>Keep dogs out of scummy, green or discoloured water</li>
+          <li>Don't let them drink or eat anything on the shore</li>
+          <li>Rinse your dog with fresh water after any swim</li>
+        </ul>
+        <p class="sign-url" id="sign-url"></p>
+        <p class="sign-foot">Report a bloom: 1-844-729-6466 · Dog sick? Call a vet now.</p>
+      </article>
+    </section>
+
+    <!-- Always-visible emergency button -->
+    <button id="sos-btn" class="sos-btn no-print" type="button" aria-haspopup="dialog" aria-label="My dog went in: emergency steps">
+      <span aria-hidden="true">🐾</span><span>My dog<br>went in</span>
+    </button>
+
+    <!-- Debug panel (?debug=1) -->
+    <aside id="debug" class="debug no-print" aria-label="Debug panel" hidden>
+      <strong>Debug</strong>
+      <div id="debug-info"></div>
+      <div class="debug-btns">
+        <button id="debug-heat" type="button" class="btn">Simulate heat wave</button>
+        <button id="debug-clear" type="button" class="btn">Clear my reports</button>
+      </div>
+      <pre id="debug-status"></pre>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="live" class="visually-hidden" aria-live="polite"></div>
+  </div>
+
+  <!-- Emergency overlay: static markup so it works even if scripts or the network fail -->
+  <div id="emergency" class="emergency" role="dialog" aria-modal="true" aria-labelledby="em-title" hidden>
+    <div class="em-inner">
+      <h2 id="em-title" class="em-title" tabindex="-1">If your dog swam in or drank water that may have toxic algae, act now. Signs can start within 15 to 20 minutes.</h2>
+      <ol class="em-steps">
+        <li><strong>Rinse your dog</strong> with clean fresh water right away. Wear gloves if you can. Don't let your dog lick its fur.</li>
+        <li><strong>Call a pet poison hotline</strong> (fees may apply):
+          <a class="em-call" href="tel:+18884264435">ASPCA Animal Poison Control: <strong>(888) 426-4435</strong></a>
+          <a class="em-call" href="tel:+18557647661">Pet Poison Helpline: <strong>(855) 764-7661</strong></a>
+        </li>
+        <li><strong>Go to the nearest emergency vet now.</strong>
+          <a id="em-vet" class="em-btn" href="https://www.google.com/maps/search/emergency+vet+near+me" target="_blank" rel="noopener">Find an emergency vet near me</a>
+        </li>
+        <li><strong>Tell the vet:</strong> <span id="em-vet-text">"Possible blue-green algae (cyanobacteria) exposure."</span>
+          <button id="em-copy" class="em-btn" type="button">Copy this for the vet</button>
+        </li>
+      </ol>
+      <p class="em-watch"><strong>Watch for:</strong> vomiting, diarrhoea, drooling, weakness or stumbling, pale gums, blood in stool or black tarry stool, yellowing skin or eyes (jaundice), seizures, difficulty breathing.</p>
+      <p class="em-foot">This is first aid guidance, not veterinary advice. There is no antidote; get to a vet.</p>
+      <p class="em-foot">Report the bloom: California HABs hotline <a href="tel:+18447296466">1-844-729-6466</a></p>
+      <button id="em-close" class="em-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <noscript><p class="noscript">This app needs JavaScript for the map. Emergency: ASPCA Animal Poison Control (888) 426-4435 · Pet Poison Helpline (855) 764-7661.</p></noscript>
+</body>
+</html>

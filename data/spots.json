@@ -1,0 +1,10 @@
+[
+  { "id": "lake-chabot",    "name": "Lake Chabot",       "osmName": "Lake Chabot",       "city": "Castro Valley", "waterType": "lake",      "lat": 37.718, "lng": -122.110, "hero": true },
+  { "id": "shinn-pond",     "name": "Shinn Pond",        "osmName": "Shinn Pond",        "city": "Fremont",       "waterType": "pond",      "lat": 37.585, "lng": -121.968 },
+  { "id": "quarry-lakes",   "name": "Quarry Lakes",      "osmName": "Quarry Lakes",      "city": "Fremont",       "waterType": "lake",      "lat": 37.575, "lng": -121.995 },
+  { "id": "lake-del-valle", "name": "Lake Del Valle",    "osmName": "Lake Del Valle",    "city": "Livermore",     "waterType": "reservoir", "lat": 37.585, "lng": -121.700 },
+  { "id": "shadow-cliffs",  "name": "Shadow Cliffs Lake","osmName": "Shadow Cliffs",     "city": "Pleasanton",    "waterType": "lake",      "lat": 37.670, "lng": -121.845 },
+  { "id": "lake-temescal",  "name": "Lake Temescal",     "osmName": "Lake Temescal",     "city": "Oakland",       "waterType": "lake",      "lat": 37.847, "lng": -122.232 },
+  { "id": "lake-anza",      "name": "Lake Anza",         "osmName": "Lake Anza",         "city": "Berkeley",      "waterType": "lake",      "lat": 37.897, "lng": -122.250 },
+  { "id": "alameda-lagoon", "name": "Alameda South Shore Lagoon", "osmName": "",          "city": "Alameda",       "waterType": "lagoon",    "lat": 37.760, "lng": -122.255 }
+]

@@ -1,0 +1,48 @@
+{
+  "lake-chabot": {
+    "history": "Park officials linked algae blooms here to the deaths of three dogs.",
+    "historySource": "https://abc7news.com/824059/",
+    "advisories": [
+      { "tier": "Caution", "start": "2026-07-10", "end": "2026-08-31", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+    ]
+  },
+  "shinn-pond": {
+    "history": "Dog owners were warned to keep dogs out of the water during a past bloom.",
+    "historySource": "https://abc7news.com/824059/",
+    "advisories": []
+  },
+  "quarry-lakes": {
+    "history": "Danger advisory posted in March 2024.",
+    "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
+    "advisories": [
+      { "tier": "Danger", "start": "2026-07-20", "end": "2026-08-15", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+    ]
+  },
+  "lake-del-valle": {
+    "history": "Danger advisory posted in March 2024.",
+    "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
+    "advisories": [
+      { "tier": "Warning", "start": "2026-08-01", "end": "2026-08-31", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+    ]
+  },
+  "shadow-cliffs": {
+    "history": "Danger advisory posted in March 2024.",
+    "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
+    "advisories": []
+  },
+  "lake-temescal": {
+    "history": "Closed to swimming for toxic algae blooms in past summers.",
+    "historySource": "https://www.nbcbayarea.com/news/local/lake-temescal-in-oakland-closed-because-of-toxic-algae-bloom/67504/?amp=1",
+    "advisories": []
+  },
+  "lake-anza": {
+    "history": "Caution advisory posted in April 2024.",
+    "historySource": "https://kogo.iheart.com/content/2024-04-09-toxic-organism-forces-closure-of-several-california-lakes",
+    "advisories": []
+  },
+  "alameda-lagoon": {
+    "history": "A dog died after playing on the beach here in May 2025; the water was tested for toxic algae.",
+    "historySource": "https://abc7news.com/post/dog-deaths-alameda-lagoon-prompts-testing-potential-toxic-algae/16524344/",
+    "advisories": []
+  }
+}
