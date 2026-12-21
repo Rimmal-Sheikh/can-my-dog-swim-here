@@ -576,3 +576,15 @@ a { color: var(--link); text-decoration-thickness: 1.5px; text-underline-offset:
   max-width: 100%;
 }
 .offline-note[hidden] { display: none; }
+
+/* ---------- next 7 days outlook ---------- */
+.outlook-headline { margin: 0 0 8px; font-weight: 600; }
+.outlook-more { color: #92400e; }
+.od-days { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 360px; }
+.od-day { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.od-stack { display: flex; flex-direction: column; gap: 2px; width: 22px; }
+.od-stack span { height: 7px; border-radius: 999px; background: var(--paper-2); border: 1.5px solid var(--line); }
+.od-stack span.on { background: #d97706; border-color: #92400e; }
+.od-wd { font-size: 12px; color: var(--muted); }
+.od-hi { font-size: 12px; font-weight: 600; }
+.outlook-water { margin: 10px 0 0; font-size: 15px; }

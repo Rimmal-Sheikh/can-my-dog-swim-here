@@ -14,7 +14,8 @@ test('one URL carries every spot, in order', () => {
   const url = batchWeatherUrl(spots);
   assert.match(url, /latitude=37\.1,38\.2&longitude=-122\.1,-121\.9&/);
   assert.equal((url.match(/open-meteo/g) || []).length, 1);
-  assert.ok(url.includes('past_days=7'));
+  assert.ok(url.includes('past_days=30') && url.includes('forecast_days=8'));
+  assert.ok(url.includes('temperature_2m_mean'));
 });
 
 test('a batch reply (array) is split per spot; today and bad series are dropped', () => {
@@ -35,4 +36,17 @@ test('a single-location reply (object, not array) still works', () => {
 test('a reply of the wrong length gives null for every spot', () => {
   const out = splitBatchWeather([series([1, 2, 3, 4, 5, 6, 7, 8, 9])], spots, '2026-12-21');
   assert.deepEqual(out, { a: null, b: null });
+});
+
+test('the reply also carries 30 days of history and the next 7 days for the outlook', () => {
+  const dates = Array.from({ length: 38 }, (_, i) => new Date(Date.UTC(2026, 10, 21 + i)).toISOString().slice(0, 10));
+  const j = { daily: { time: dates, temperature_2m_max: dates.map(() => 60), temperature_2m_mean: dates.map(() => 50), precipitation_sum: dates.map(() => 0) } };
+  const today = dates[30];
+  const v = splitBatchWeather(j, spots.slice(0, 1), today).a;
+  assert.equal(v.days.length, 7);
+  assert.equal(v.history.length, 30);
+  assert.equal(v.history.at(-1).date < today, true);
+  assert.equal(v.forecast.length, 7);
+  assert.equal(v.forecast[0].date, today);
+  assert.equal(v.forecast[0].tmeanF, 50);
 });

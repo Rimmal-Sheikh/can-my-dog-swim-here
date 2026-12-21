@@ -77,7 +77,7 @@ export function replayWeather(spotId, spotIndex, asOf, { forceSynthetic = false 
 }
 
 // ---------- live: one request for every spot ----------
-const BATCH_KEY = 'cmdsh.wx.batch.v1';
+const BATCH_KEY = 'cmdsh.wx.batch.v2';   // v2: adds history + forecast
 let memBatch = null;
 
 /** One Open-Meteo URL for all spots (comma-separated coordinates). */
@@ -99,11 +99,16 @@ export function splitBatchWeather(json, spots, today) {
 
 function toValue(j, today) {
   try {
+    const mean = j.daily.temperature_2m_mean || [];
     const all = j.daily.time.map((date, i) => ({
       date, tmaxF: j.daily.temperature_2m_max[i], rainIn: j.daily.precipitation_sum[i] ?? 0,
-    }));
-    const days = all.filter((d) => d.date < today && Number.isFinite(d.tmaxF)).slice(-WEATHER.windowDays);
-    return days.length < WEATHER.windowDays ? null : { days, simulated: false, source: 'Open-Meteo' };
+      ...(Number.isFinite(mean[i]) ? { tmeanF: mean[i] } : {}),
+    })).filter((d) => Number.isFinite(d.tmaxF));
+    const history = all.filter((d) => d.date < today);
+    const days = history.slice(-WEATHER.windowDays);
+    if (days.length < WEATHER.windowDays) return null;
+    const forecast = all.filter((d) => d.date >= today).slice(0, 7);   // today + 6: the outlook
+    return { days, history, forecast, simulated: false, source: 'Open-Meteo' };
   } catch {
     return null;
   }

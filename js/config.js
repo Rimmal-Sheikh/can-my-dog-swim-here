@@ -66,8 +66,20 @@ export const WEATHER = {
   liveCacheMs: 60 * 60 * 1000,
   liveUrl: (lat, lng) =>
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}` +
-    '&daily=temperature_2m_max,precipitation_sum&past_days=7&forecast_days=1' +
+    '&daily=temperature_2m_max,temperature_2m_mean,precipitation_sum&past_days=30&forecast_days=8' +
     '&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FLos_Angeles',
+};
+
+// 7-day bloom-conditions outlook (js/outlook.js). A weather outlook, not a bloom forecast.
+export const OUTLOOK = {
+  days: 7,
+  historyDays: 30,     // past days used to warm up the water-temperature estimate
+  waterK: 0.15,        // per day: how fast surface water follows the daily mean air temperature (~1-week lag)
+  // Cardinal temperatures for cyanobacteria growth (approximate lab values for Microcystis, the common
+  // toxic species): no growth below tMin or above tMax, fastest at tOpt. Rosso et al. 1993 CTMI curve.
+  tMinC: 10,
+  tOptC: 29,
+  tMaxC: 40,
 };
 
 // Official records with no end date stop counting after this many days with nothing newer.

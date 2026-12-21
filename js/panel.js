@@ -2,6 +2,7 @@
 import { TIERS, TIER_ORDER, COPY, COMMUNITY, WEATHER } from './config.js';
 import { fmtDate, currentAdvisories } from './status.js';
 import { icon } from './icons.js';
+import { buildOutlook } from './outlook.js';
 import { createSpring, project, rubberband, nearest, velocityFrom } from './spring.js';
 
 const $ = (id) => document.getElementById(id);
@@ -196,6 +197,8 @@ export function renderCard(spot, status, wx, opts) {
     ${weatherSection(status, wx, opts)}
   </div>
 
+  ${opts.weatherState === 'ok' ? outlookSection(wx, spot.waterType) : ''}
+
   ${recordsSection(opts.advisories || [], opts.asOf)}
 
   ${opts.history ? `<div class="section"><h3>History</h3><p style="margin:0">${esc(opts.history)}
@@ -255,6 +258,34 @@ function weatherSection(status, wx, opts) {
     <ul class="meter-reasons">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     ${miniChart(wx.days)}
     <p class="caption">Daily highs (${esc(wx.source)}). ${COPY.meterCaption}</p>`;
+}
+
+/** Next 7 days: the conditions score run forward on the forecast (js/outlook.js). Live weather only. */
+export function outlookSection(wx, waterType) {
+  if (!wx || wx.simulated || !wx.forecast) return '';
+  const o = buildOutlook({ history: wx.history, forecast: wx.forecast, waterType });
+  if (!o) return '';
+  const dayCells = o.days.map((d) => {
+    const segs = Array.from({ length: WEATHER.maxScore }, (_, i) =>
+      `<span class="${i < d.score ? 'on' : ''}"></span>`).reverse().join('');
+    return `<li class="od-day" aria-label="${esc(d.weekday)}: ${d.score} of ${WEATHER.maxScore}, high ${Math.round(d.tmaxF)}°F">
+      <span class="od-stack" aria-hidden="true">${segs}</span>
+      <span class="od-wd" aria-hidden="true">${esc(d.weekday.slice(0, 2))}</span>
+      <span class="od-hi" aria-hidden="true">${Math.round(d.tmaxF)}°</span></li>`;
+  }).join('');
+  const w0 = Math.round(o.days[0].waterF), w1 = Math.round(o.days.at(-1).waterF);
+  const g = Math.round(Math.max(...o.days.map((d) => d.growth)) * 100);
+  const water = w0 === w1 ? `about ${w0}°F` : `about ${w0}°F, ${w1 > w0 ? 'rising' : 'falling'} to ${w1}°F`;
+  return `
+  <div class="section outlook">
+    <h3>Next 7 days</h3>
+    <p class="outlook-headline outlook-${o.trend}">${esc(o.headline)}</p>
+    <ol class="od-days">${dayCells}</ol>
+    <p class="outlook-water">Estimated water: ${water}. ${g < 10
+      ? 'That is cold for toxic algae, so they grow slowly, but existing blooms and their toxins can last for weeks.'
+      : `At that temperature, toxic algae grow at about ${g}% of their top speed.`}</p>
+    <p class="caption">Conditions score on the forecast (${esc(wx.source)}). Not a bloom forecast: blooms can form or linger in any weather. Water temperature is a rough estimate from air temperature.</p>
+  </div>`;
 }
 
 /** 7-day mini chart: inline SVG bars for daily highs, a drop on rainy days. */

@@ -49,7 +49,7 @@ node scripts/stamp.mjs               # REQUIRED before every deploy: fingerprint
 
 **Offline:** `sw.js` (a service worker) saves the page, every fingerprinted file, the map and QR libraries, and up to 400 viewed map tiles. After one visit, the map, advisories and emergency steps work with no signal. The page itself is fetched fresh whenever there's a connection, so updates still arrive. Live weather is never served from the cache: offline, it shows "Weather unavailable" rather than old days as if current. `stamp.mjs` writes the precache list into `sw.js`.
 
-**Weather:** all spots are fetched in one Open-Meteo request (comma-separated coordinates), cached for an hour per browser session.
+**Weather:** all spots are fetched in one Open-Meteo request (comma-separated coordinates: 30 past days, today and 7 forecast days), cached for an hour per browser session.
 
 **Why `stamp.mjs`:** GitHub Pages lets browsers cache files for 10 minutes. Without fingerprints, a visitor right after a deploy could get new code with old modules or data, and the app can break. `stamp.mjs` puts a content hash on every URL (an import map for modules, `window.ASSET_V` for data, plus `modulepreload` so modules download in parallel). `node --test` fails if you forget to run it.
 
@@ -165,6 +165,17 @@ Rehearsal URL: `http://localhost:8000/?sim=1&debug=1`. Before each run, press "C
 - Map tiles and water body outlines: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
 - Emergency guidance: Cornell Riney Canine Health Center, WSU Veterinary Hospital, CDC (harmful algal blooms and pets)
 - History notes: news sources for the original 8 spots (ABC7, NBC Bay Area, KOGO). For the 6 added spots, the notes summarise State Water Board records.
+
+## Next 7 days outlook (`js/outlook.js`)
+
+A weather outlook, not a bloom forecast. It never changes a spot's status. Shown on live weather only (not in the replay).
+
+- **Conditions score, forward.** The app's 0–4 "Bloom conditions" score is computed on the 7 days ending each forecast day (past days plus the Open-Meteo forecast), so the outlook and the meter always follow the same rules. The headline compares the week's highest projected score with today's: "build", "about the same", or "ease a little, but blooms can still linger".
+- **Estimated water temperature.** No lake temperatures are published for these spots, so the surface water is modelled as following the daily mean air temperature with a lag: `Tw[d] = Tw[d-1] + k·(Tair[d] − Tw[d-1])`, `k = 0.15`/day, warmed up on the past 30 days. It's a rough estimate and says so on the card.
+- **Temperature growth potential.** The Cardinal Temperature Model with Inflection (Rosso et al. 1993) turns that water temperature into how fast cyanobacteria can grow, from 0 to 1 of their top speed. Cardinal temperatures are approximate lab values for *Microcystis*: 10 °C (no growth), 29 °C (fastest), 40 °C (no growth). Below 10% the card says growth is slow but existing blooms and toxins can last, never "0%".
+- **What it can't do.** Without nutrient levels or measurements of how much algae is in the water, nobody can project how big a bloom will get. The card says this in plain words.
+
+All numbers are in `OUTLOOK` in `js/config.js`; tests are in `tests/outlook.test.mjs`.
 
 ## How the status is decided
 
