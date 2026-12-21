@@ -19,7 +19,8 @@ const state = {
   weather: {},         // spotId -> { days, simulated, source } | null
   weatherState: {},    // spotId -> 'ok' | 'loading' | 'unavailable'
   view: null,          // { type: 'card'|'report'|'list', spotId?, afterReport? }
-  heatSim: params.get('sim') === '1',   // ?sim=1 starts with simulated heat-wave weather (demo rehearsal)
+  heatSim: false,                       // debug "Simulate heat wave" (live and replay)
+  simReplay: params.get('sim') === '1', // ?sim=1: replay uses the synthetic summer; live mode stays real
   userLoc: null,
   debug: params.get('debug') === '1',
 };
@@ -55,7 +56,7 @@ async function refreshWeather() {
   const live = !replay.state().on;
   const pending = [];
   state.spots.forEach((spot, i) => {
-    if (state.heatSim && !live) {
+    if ((state.heatSim || state.simReplay) && !live) {
       // replay: the deterministic synthetic summer (hot, dry spell 14-28 Jul), labelled "Simulated weather"
       state.weather[spot.id] = replayWeather(spot.id, i, date, { forceSynthetic: true });
       state.weatherState[spot.id] = 'ok';
@@ -297,7 +298,7 @@ function initReplay() {
 function renderDebug() {
   if (!state.debug) return;
   const s = replay.state();
-  $('debug-info').innerHTML = `asOf: <b>${asOf()}</b><br>mode: <b>${s.on ? 'replay' : 'live'}</b>${state.heatSim ? ' · <b>heat wave simulated</b>' : ''}<br>reports stored: ${store.all().length}`;
+  $('debug-info').innerHTML = `asOf: <b>${asOf()}</b><br>mode: <b>${s.on ? 'replay' : 'live'}</b>${state.heatSim ? ' · <b>heat wave simulated</b>' : ''}${state.simReplay ? ' · ?sim=1 (replay uses synthetic summer)' : ''}<br>reports stored: ${store.all().length}`;
   const id = state.view?.spotId;
   $('debug-status').textContent = id ? `${id}\n${JSON.stringify(state.statuses[id], null, 1)}` : '(open a spot to see its status object)';
 }
@@ -305,7 +306,6 @@ function renderDebug() {
 function initDebug() {
   if (!state.debug) return;
   $('debug').hidden = false;
-  if (state.heatSim) $('debug-heat').textContent = 'Stop heat wave';
   $('debug-heat').addEventListener('click', () => {
     state.heatSim = !state.heatSim;
     $('debug-heat').textContent = state.heatSim ? 'Stop heat wave' : 'Simulate heat wave';

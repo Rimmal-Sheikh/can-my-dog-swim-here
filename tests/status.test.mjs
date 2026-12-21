@@ -232,3 +232,32 @@ test('spotUrl builds an absolute ?spot= URL and drops other params', async () =>
     'https://example.github.io/dogs/index.html?spot=lake-chabot');
   assert.equal(spotUrl('shinn-pond', 'https://example.org/'), 'https://example.org/?spot=shinn-pond');
 });
+
+// --- scripts/fetch-waterbodies.mjs conversion (spec §5.1) ---
+test('overpass way -> closed Polygon; relation -> MultiPolygon from outer members', async () => {
+  const { toFeature } = await import('../scripts/fetch-waterbodies.mjs');
+  const way = { type: 'way', id: 1, tags: { name: 'Lake Anza', natural: 'water' },
+    geometry: [{ lat: 1, lon: 2 }, { lat: 1, lon: 3 }, { lat: 2, lon: 3 }] };
+  const f = toFeature(way);
+  assert.equal(f.geometry.type, 'Polygon');
+  assert.deepEqual(f.geometry.coordinates[0][0], [2, 1]);
+  assert.deepEqual(f.geometry.coordinates[0].at(-1), [2, 1]);
+  assert.equal(f.properties.name, 'Lake Anza');
+  const rel = { type: 'relation', id: 2, tags: { name: 'Lake Del Valle' }, members: [
+    { role: 'outer', geometry: [{ lat: 0, lon: 0 }, { lat: 0, lon: 1 }, { lat: 1, lon: 1 }, { lat: 0, lon: 0 }] },
+    { role: 'inner', geometry: [{ lat: 0.2, lon: 0.2 }, { lat: 0.2, lon: 0.3 }, { lat: 0.3, lon: 0.3 }] },
+  ] };
+  const g = toFeature(rel);
+  assert.equal(g.geometry.type, 'MultiPolygon');
+  assert.equal(g.geometry.coordinates.length, 1);
+  assert.equal(toFeature({ type: 'way', id: 3, tags: {}, geometry: [{ lat: 0, lon: 0 }] }), null);
+});
+
+test('matchSpot: case-insensitive includes; empty osmName never matches', async () => {
+  const { matchSpot } = await import('../scripts/fetch-waterbodies.mjs');
+  const spots = [{ id: 'shadow-cliffs', osmName: 'Shadow Cliffs' }, { id: 'alameda-lagoon', osmName: '' }, { id: 'lake-anza', osmName: 'Lake Anza' }];
+  assert.equal(matchSpot('Shadow Cliffs Lake', spots), 'shadow-cliffs');
+  assert.equal(matchSpot('lake anza', spots), 'lake-anza');
+  assert.equal(matchSpot('Some Other Pond', spots), null);
+  assert.equal(matchSpot('', spots), null);
+});

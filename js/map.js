@@ -91,9 +91,9 @@ export function flyToSpot(spot) {
 }
 
 function offsetForSheet(latlng, zoom) {
-  if (window.innerWidth >= 768) return latlng;
   const p = map.project(latlng, zoom);
-  p.y += window.innerHeight * 0.32;
+  if (window.innerWidth >= 768) p.x += 230;          // card sits on the right (430 px wide)
+  else p.y += window.innerHeight * 0.32;              // card sits at the bottom
   return map.unproject(p, zoom);
 }
 
