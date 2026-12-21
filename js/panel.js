@@ -187,7 +187,7 @@ export function renderCard(spot, status, wx, opts) {
     <p class="status-headline">${esc(t.headline)}</p>
     <p class="status-body">${esc(t.body)}</p>
   </div>
-  <p class="reason">${reason}${demo}</p>
+  ${status.kind === 'weather' ? '' : `<p class="reason">${reason}${demo}</p>`}
 
   ${opts.afterReport ? afterReportBox() : ''}
 
@@ -231,7 +231,6 @@ function recordsSection(advisories, asOf) {
   return `<div class="section"><h3>Official records</h3>
     <ul class="records">${first}</ul>
     ${rest.length ? `<details class="records-more"><summary>Show ${rest.length} older record${rest.length > 1 ? 's' : ''}</summary><ul class="records">${rest.map(line).join('')}</ul></details>` : ''}
-    <p class="caption">State records rarely have end dates: the newest record in each case stays in force until a newer one replaces it.</p>
   </div>`;
 }
 
@@ -249,14 +248,13 @@ function weatherSection(status, wx, opts) {
   const w = status.weather;
   const segs = Array.from({ length: WEATHER.maxScore }, (_, i) => `<span class="${i < w.score ? 'on' : ''}"></span>`).join('');
   const sim = wx.simulated ? `<span class="tag tag-sim">${COPY.simulatedWeather}</span>` : '';
-  const range = `${fmtDate(wx.days[0].date)} – ${fmtDate(wx.days.at(-1).date)}`;
   const reasons = w.reasons.length ? w.reasons : ['No bloom-favouring conditions this week'];
   return `
     <p style="margin:0"><span class="meter-score">${w.score} of ${WEATHER.maxScore}</span> ${sim}</p>
     <div class="meter" role="meter" aria-valuemin="0" aria-valuemax="${WEATHER.maxScore}" aria-valuenow="${w.score}" aria-label="Bloom conditions score">${segs}</div>
     <ul class="meter-reasons">${reasons.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>
     ${miniChart(wx.days)}
-    <p class="caption">Daily highs, ${esc(range)} (${esc(wx.source)}). ${COPY.meterCaption}</p>`;
+    <p class="caption">Daily highs (${esc(wx.source)}). ${COPY.meterCaption}</p>`;
 }
 
 /** 7-day mini chart: inline SVG bars for daily highs, a drop on rainy days. */
@@ -311,7 +309,7 @@ export function renderReportForm(spot, asOfLabel) {
       <button class="btn btn-primary" type="submit">Submit report</button>
       <button class="btn" type="button" data-action="cancel-report">Cancel</button>
     </div>
-    <p class="caption">Your report is saved on this device only. It marks this spot Caution for 7 days.</p>
+    <p class="caption">Saved on this device only.</p>
   </form>`;
 }
 
@@ -321,7 +319,6 @@ export function renderList(spots, statuses) {
     TIER_ORDER.indexOf(statuses[a.id]?.tier) - TIER_ORDER.indexOf(statuses[b.id]?.tier) || a.name.localeCompare(b.name));
   return `
   <h2 class="card-title">All spots</h2>
-  <p class="card-meta">Most serious first. Select one for details.</p>
   <ul class="spot-list">
     ${sorted.map((s) => {
       const tier = statuses[s.id]?.tier || 'No reports';

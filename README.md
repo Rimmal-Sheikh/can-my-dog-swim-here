@@ -52,7 +52,15 @@ node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → d
 
 ### Current outline coverage
 
-10 outlines for 9 spots. **Quarry Lakes**, **Alameda South Shore Lagoon**, **Berkeley Aquatic Park**, **Martinez Regional Shoreline** and **Discovery Bay** stay as circle markers. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the name query can't match them. The shoreline spots aren't single named water bodies. Lake Temescal also matches its "Sediment Detention Pond", and both get the same status. Lake Merritt uses `"osmExclude": "channel"` so the estuary channel isn't drawn as part of the lake. The query was widened beyond the original spec to cover the six spots added later.
+10 outlines for 9 spots. **Quarry Lakes**, **Alameda South Shore Beach**, **Berkeley Aquatic Park**, **Martinez Regional Shoreline** and **Discovery Bay** stay as circle markers. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the name query can't match them. The shoreline spots aren't single named water bodies. Lake Temescal also matches its "Sediment Detention Pond", and both get the same status. Lake Merritt uses `"osmExclude": "channel"` so the estuary channel isn't drawn as part of the lake. The query was widened beyond the original spec to cover the six spots added later.
+
+### Pin placement (checked 21 Dec 2026)
+
+Every pin was checked against OpenStreetMap and against the coordinates in the State Water Board reports.
+- Spots with an outline: the pin is inside the water (Lake Anza and Contra Loma were moved off the shore to a point well inside).
+- Quarry Lakes: inside Horseshoe Lake. Berkeley Aquatic Park: inside North Lagoon. Discovery Bay: in a canal.
+- Alameda: the state record is for the bay at **Alameda South Shore Beach** (Crown Beach), not a lagoon, so the spot was renamed, re-pinned to the reported location and typed `beach` (open water, so no "still water" point). Its id stays `alameda-lagoon` so printed QR codes keep working.
+- Martinez Regional Shoreline is pinned on the shoreline park where it was reported; its matcher no longer picks up Hidden Valley Lake or Alhambra Creek.
 
 ## Official advisories (`data/status.json`)
 

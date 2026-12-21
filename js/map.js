@@ -125,7 +125,7 @@ export function renderLegend(listEl, toggleBtn) {
   listEl.innerHTML = TIER_ORDER.map((tier) => {
     const t = TIERS[tier];
     return `<li><span class="swatch" style="background:${t.color};color:${t.text}" aria-hidden="true">${t.icon}</span> ${tier}</li>`;
-  }).join('') + '<li><span class="legend-note">No reports doesn\'t mean safe. Always look first.</span></li>';
+  }).join('') + '<li><span class="legend-note">No reports doesn\'t mean safe.</span></li>';
   const collapse = (collapsed) => {
     listEl.hidden = collapsed;
     toggleBtn.setAttribute('aria-expanded', String(!collapsed));

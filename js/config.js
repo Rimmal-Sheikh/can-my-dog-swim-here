@@ -29,12 +29,12 @@ export const TIERS = {
   'Danger': {
     color: '#7f1d1d', stroke: '#450a0a', text: '#ffffff', icon: icon('stop'),
     headline: 'Stay out',
-    body: 'Official Danger advisory. Keep your dog away from the water and the shore.',
+    body: 'Keep your dog away from the water and the shore.',
   },
   'Warning': {
     color: '#dc2626', stroke: '#7f1d1d', text: '#ffffff', icon: icon('warn'),
     headline: 'Keep your dog out',
-    body: 'Official Warning advisory. Keep your dog out of the water and away from scum.',
+    body: 'Keep your dog out of the water and away from scum.',
   },
   'Caution': {
     // white on #ea580c is only 3.6:1, so near-black is used (5.0:1).
@@ -45,7 +45,7 @@ export const TIERS = {
   'Bloom conditions': {
     color: '#d97706', stroke: '#92400e', text: '#111827', icon: icon('sun'),
     headline: 'Conditions favour blooms this week',
-    body: "Look carefully. Keep your dog from drinking the water or eating anything on the shore.",
+    body: "Don't let your dog drink the water or eat anything on the shore.",
   },
   'No reports': {
     color: '#6b7280', stroke: '#374151', text: '#ffffff', icon: icon('eye'),
@@ -100,11 +100,11 @@ export const COPY = {
     "Don't let your dog drink the water or lick its fur after a swim. Rinse with fresh water.",
     'Bright green, blue-green or reddish water, paint-like streaks, mats or foam: keep away.',
   ],
-  meterCaption: 'Our own rough indicator, not an official test.',
+  meterCaption: 'Not an official test.',
   weatherUnavailable: 'Weather unavailable right now',
   simulatedWeather: 'Simulated weather',
   demoData: 'Demo data',
-  footer: 'Official advisories always override this app. This is not veterinary advice.',
+  footer: 'Official advisories override this app. Not veterinary advice.',
   reportThanks: 'Thanks. This spot now shows Caution for 7 days so the next owner is warned.',
   noReportsReason: 'No official advisory or neighbour reports',
   locationFailed: "Couldn't get your location",

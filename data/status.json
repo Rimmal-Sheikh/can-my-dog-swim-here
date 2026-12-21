@@ -1378,17 +1378,6 @@
       },
       {
         "tier": "None",
-        "start": "2024-07-26",
-        "end": "2024-08-02",
-        "location": "case-1535",
-        "detail": "Martinez, CA",
-        "record": "Bloom report 4637",
-        "observed": "2024-07-26",
-        "source": "State Water Board record",
-        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
-      },
-      {
-        "tier": "None",
         "start": "2025-08-01",
         "end": null,
         "location": "case-1653",

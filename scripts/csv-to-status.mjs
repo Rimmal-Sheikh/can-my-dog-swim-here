@@ -35,7 +35,8 @@ export const MATCHERS = {
   'contra-loma': (wb) => /contra loma/i.test(wb),
   'lake-merritt': (wb) => /lake merritt/i.test(wb),
   'berkeley-aquatic-park': (wb) => /aquatic park/i.test(wb),
-  'martinez-shoreline': (wb, lm) => /martinez/i.test(wb) || /martinez/i.test(lm),
+  // Shoreline park, marina and the strait off it; not other Martinez water (Hidden Valley Lake, Alhambra Creek).
+  'martinez-shoreline': (wb, lm) => /martinez (regional )?shoreline|martinez marina|radke/i.test(`${wb} ${lm}`),
   'discovery-bay': (wb) => /^discovery bay( marina)?$/i.test(wb.trim()),
 };
 

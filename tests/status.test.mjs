@@ -385,3 +385,13 @@ test('brand: tier icons are the SVG icon set and the card has no emoji', async (
   assert.ok(!emoji.test(html), html.match(emoji)?.[0]);
   assert.ok(!emoji.test(miniChart(days)));
 });
+
+test('Martinez Shoreline matcher keeps shoreline/marina reports, not other Martinez water', async () => {
+  const { MATCHERS } = await import('../scripts/csv-to-status.mjs');
+  const m = MATCHERS['martinez-shoreline'];
+  assert.ok(m('Carquinez Strait', 'Martinez Marina'));
+  assert.ok(m('Martinez Regional Shoreline Park', 'eastern side by parking lot'));
+  assert.ok(m('Martinez Shoreline', 'Radke Martinez Regional Shoreline Park'));
+  assert.ok(!m('Hidden Valley Lake', 'Martinez, CA'));
+  assert.ok(!m('Alhambra Creek', '725 Ward St Martinez, CA 94553'));
+});
