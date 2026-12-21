@@ -93,7 +93,7 @@ export function flyToSpot(spot) {
 function offsetForSheet(latlng, zoom) {
   if (window.innerWidth >= 768) return latlng;
   const p = map.project(latlng, zoom);
-  p.y += window.innerHeight * 0.22;
+  p.y += window.innerHeight * 0.32;
   return map.unproject(p, zoom);
 }
 

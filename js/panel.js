@@ -84,7 +84,7 @@ export function renderCard(spot, status, wx, opts) {
 
   return `
   <h2 class="card-title" id="card-title">${esc(spot.name)}</h2>
-  <p class="card-meta">${esc(spot.name)} · ${esc(spot.city)} · ${cap(esc(spot.waterType))}</p>
+  <p class="card-meta">${esc(spot.city)} · ${cap(esc(spot.waterType))}</p>
 
   <div class="status-block" style="background:${t.color};color:${t.text}">
     <p class="status-word"><span class="status-icon" aria-hidden="true">${t.icon}</span>${esc(status.tier)}</p>
@@ -142,8 +142,8 @@ function weatherSection(status, wx, opts) {
 
 /** 7-day mini chart: inline SVG bars for daily highs, a drop on rainy days. */
 export function miniChart(days) {
-  const W = 320, H = 120, padB = 20, padT = 30, gap = 8;
-  const bw = (W - gap * (days.length + 1)) / days.length;
+  const W = 320, H = 120, padB = 20, padT = 30, gap = 8, padR = 34;
+  const bw = (W - padR - gap * (days.length + 1)) / days.length;
   const lo = 40, hi = 105;
   const y = (f) => H - padB - ((Math.max(lo, Math.min(hi, f)) - lo) / (hi - lo)) * (H - padB - padT);
   const wd = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -161,8 +161,8 @@ export function miniChart(days) {
   }).join('');
   const label = days.map((d) => `${fmtDate(d.date)}: ${Math.round(d.tmaxF)}°F${d.rainIn >= WEATHER.rainyDayIn ? `, ${d.rainIn} in rain` : ''}`).join('; ');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily highs: ${esc(label)}">
-    <line x1="0" x2="${W}" y1="${y(WEATHER.hotF)}" y2="${y(WEATHER.hotF)}" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1"/>
-    <text x="${W - 2}" y="${y(WEATHER.hotF) + 12}" text-anchor="end" font-size="10" fill="#92400e">80°F</text>
+    <line x1="0" x2="${W - padR + 2}" y1="${y(WEATHER.hotF)}" y2="${y(WEATHER.hotF)}" stroke="#d97706" stroke-dasharray="4 3" stroke-width="1"/>
+    <text x="${W - 2}" y="${y(WEATHER.hotF) + 4}" text-anchor="end" font-size="10" fill="#92400e">80°F</text>
     ${bars}</svg>`;
 }
 

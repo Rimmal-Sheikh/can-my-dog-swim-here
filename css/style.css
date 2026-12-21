@@ -55,7 +55,8 @@ a { color: #1d4ed8; }
   display: flex; align-items: center; gap: 8px;
   margin: 0; font-size: 18px; font-weight: 750; letter-spacing: -0.01em; flex: 1 1 auto; min-width: 0;
 }
-.brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand span { line-height: 1.15; }
+@media (max-width: 420px) { .brand { font-size: 16px; } .chip-btn { font-size: 12px; padding: 0 8px; } }
 .brand-dog { flex: none; }
 
 .chip-btn, .icon-btn, .btn {
