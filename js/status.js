@@ -1,5 +1,5 @@
 // Pure status logic. No DOM, no network. All numbers come from config.js.
-import { TIER_ORDER, WEATHER, COMMUNITY, COPY } from './config.js';
+import { TIER_ORDER, WEATHER, COMMUNITY, COPY, ADVISORY } from './config.js';
 
 // ---------- dates: 'YYYY-MM-DD' strings, handled in UTC so time zones can't shift them ----------
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -56,7 +56,9 @@ export function weatherScore(days, waterType) {
  * Records without a location are independent.
  */
 export function currentAdvisories(advisories, asOf) {
-  let live = advisories.filter((a) => a.start && a.start <= asOf && (!a.end || asOf <= a.end));
+  let live = advisories.filter((a) => a.start && a.start <= asOf && (a.end
+    ? asOf <= a.end
+    : daysBetween(a.start, asOf) <= ADVISORY.maxAgeDays));   // open-ended records expire after a year
   const snap = live.filter((a) => a.scope === 'all').map((a) => a.start).sort().at(-1);
   if (snap) live = live.filter((a) => a.start >= snap);
   const byLoc = new Map();

@@ -70,6 +70,12 @@ export const WEATHER = {
     '&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FLos_Angeles',
 };
 
+// Official records with no end date stop counting after this many days with nothing newer.
+// (State cases are often left "Open" for years; a park-district posting is re-checked by hand.)
+export const ADVISORY = {
+  maxAgeDays: 365,
+};
+
 export const COMMUNITY = {
   windowDays: 7,       // a report raises a spot to Caution for this many days (inclusive)
   storageKey: 'cmdsh.reports.v1',

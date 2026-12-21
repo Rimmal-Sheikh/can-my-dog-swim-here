@@ -273,20 +273,20 @@ test('open-ended advisory (end: null) stays active after its start', () => {
 
 test('a newer record in the same location replaces the older one (even if less severe)', () => {
   const adv = [REC('Danger', '2023-01-01', 'case-1218'), REC('Caution', '2023-02-13', 'case-1218')];
-  assert.equal(getStatus({ ...base, advisories: adv }).tier, 'Caution');
+  assert.equal(getStatus({ ...base, asOf: '2023-06-01', advisories: adv }).tier, 'Caution');
   // but before the newer record, the older one applies
   assert.equal(getStatus({ ...base, asOf: '2023-02-01', advisories: adv }).tier, 'Danger');
 });
 
 test('a None record clears its location; other locations still count', () => {
   const adv = [REC('Danger', '2024-07-07', 'case-1215'), REC('None', '2025-01-01', 'case-1215'), REC('Caution', '2024-02-09', 'case-1214')];
-  assert.equal(getStatus({ ...base, advisories: adv }).tier, 'Caution');
-  assert.equal(getStatus({ ...base, advisories: adv.slice(0, 2) }).tier, 'No reports');
+  assert.equal(getStatus({ ...base, asOf: '2025-01-15', advisories: adv }).tier, 'Caution');
+  assert.equal(getStatus({ ...base, asOf: '2025-01-15', advisories: adv.slice(0, 2) }).tier, 'No reports');
 });
 
 test('across locations the most severe current record wins', () => {
-  const adv = [REC('Caution', '2023-02-13', 'case-1218'), REC('Danger', '2024-04-29', 'case-1460')];
-  const st = getStatus({ ...base, advisories: adv });
+  const adv = [REC('Caution', '2024-02-13', 'case-1218'), REC('Danger', '2024-04-29', 'case-1460')];
+  const st = getStatus({ ...base, asOf: '2024-06-01', advisories: adv });
   assert.equal(st.tier, 'Danger');
   assert.match(st.reason, /^Danger advisory · State Water Board record · since 29 Apr 2024$/);
   assert.equal(st.isDemo, false);
@@ -418,4 +418,20 @@ test('matchers for the ten added East Bay spots pick the right state records', a
   assert.deepEqual(which('Lakeshore Park', 'Pond Boat Launch'), ['lakeshore-park']);
   assert.deepEqual(which('San Francisco Bay, Central', 'Point Richmond Pier'), ['miller-knox']);
   assert.deepEqual(which('San Francisco Bay, Central', 'Berkeley Marina'), []);
+});
+
+test('official records with no end date expire after a year with nothing newer', async () => {
+  const { currentAdvisories, getStatus } = await import('../js/status.js');
+  const { ADVISORY } = await import('../js/config.js');
+  assert.equal(ADVISORY.maxAgeDays, 365);
+  const rec = { tier: 'Caution', start: '2024-10-18', end: null, location: 'case-1', source: 'State Water Board record', url: 'u' };
+  assert.equal(currentAdvisories([rec], '2025-10-18').length, 1);   // exactly a year: still counts
+  assert.equal(currentAdvisories([rec], '2025-10-19').length, 0);   // a day past a year: expired
+  const st = getStatus({ spotId: 'x', asOf: '2026-12-20', advisories: [rec], waterType: 'creek' });
+  assert.equal(st.tier, 'No reports');
+  // a newer record in another case still counts
+  const fresh = { ...rec, start: '2026-07-27', location: 'case-2' };
+  assert.equal(getStatus({ spotId: 'x', asOf: '2026-12-20', advisories: [rec, fresh], waterType: 'creek' }).tier, 'Caution');
+  // records with an explicit end are bounded by it, not by age
+  assert.equal(currentAdvisories([{ ...rec, end: '2026-01-01' }], '2025-12-01').length, 1);
 });

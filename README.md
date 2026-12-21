@@ -88,7 +88,9 @@ Each spot has `history`, `historySource` and `advisories`. Each advisory record 
 
 **How records combine** (in `currentAdvisories()` in `js/status.js`). State records rarely have end dates, so the app follows the state map's logic:
 - Within one case (`location`), the newest record replaces older ones. A "None" record clears the case.
-- A closed case ends on its case end date, or on its last record if it has none. Open and Ongoing cases continue.
+- A closed case ends on its case end date, or on its last record if it has none.
+- **A record with no end date stops counting one year after it starts** (`ADVISORY.maxAgeDays` in `js/config.js`), unless something newer replaces it first. State cases are often left "Open" for years, so an old Caution or Danger shouldn't stay up forever. Park district postings are a recent, hand-checked snapshot, so they normally fall well inside the year.
+- Side effect for the summer 2026 replay: spots whose latest state record is from 2022–2024 (Lake Chabot, Lake Del Valle, Shinn Pond, Shadow Cliffs, Lake Temescal, Big Break, Berkeley Aquatic Park) show "No reports" during the replay, since the park district snapshot is only from 20 Dec 2026.
 - Across cases, the most severe current record wins.
 
 The card's **Official records** section lists every record up to the shown date and marks the ones "In force".
