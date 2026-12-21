@@ -219,8 +219,8 @@ a { color: #1d4ed8; }
 .em-steps li { margin-bottom: 14px; }
 .em-steps a { color: #fff; }
 .em-call, .em-btn {
-  display: flex; align-items: center; justify-content: center; text-align: center;
-  min-height: 52px; margin-top: 8px; padding: 8px 12px; border-radius: 12px;
+  display: block; text-align: center; line-height: 1.3;
+  min-height: 52px; margin-top: 8px; padding: 14px 12px; border-radius: 12px;
   background: #fff; color: #7f1d1d !important; font-weight: 700; text-decoration: none; border: 0; width: 100%; cursor: pointer;
   font-size: 17px;
 }

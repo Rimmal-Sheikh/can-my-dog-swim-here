@@ -31,7 +31,7 @@ export function initEmergency(contextFn) {
   });
   const overlay = $('emergency');
   overlay.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { e.preventDefault(); closeEmergency(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeEmergency(); return; }
     if (e.key !== 'Tab') return;
     const f = [...overlay.querySelectorAll(FOCUSABLE)];
     if (!f.length) return;

@@ -16,7 +16,7 @@ export function spotUrl(spotId, base = PUBLIC_URL || (location.origin + location
 export function initSign() {
   $('sign-back').addEventListener('click', closeSign);
   $('sign-print').addEventListener('click', () => window.print());
-  $('sign-view').addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSign(); });
+  $('sign-view').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); closeSign(); } });
 }
 
 export function openSign(spot) {

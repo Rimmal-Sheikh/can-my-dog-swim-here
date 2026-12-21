@@ -218,3 +218,17 @@ test('replay slider maps 0..61 to 1 Jul..31 Aug and clamps', async () => {
   r.setOn(true); r.setIndex(24);
   assert.deepEqual(seen, { on: true, date: '2026-07-25', index: 24 });
 });
+
+test('vet sentence names the spot and date', async () => {
+  const { vetSentence } = await import('../js/emergency.js');
+  assert.equal(vetSentence({ spotName: 'Shinn Pond', dateLabel: '25 Jul 2026' }),
+    'Possible blue-green algae (cyanobacteria) exposure at Shinn Pond, 25 Jul 2026.');
+  assert.equal(vetSentence({}), 'Possible blue-green algae (cyanobacteria) exposure.');
+});
+
+test('spotUrl builds an absolute ?spot= URL and drops other params', async () => {
+  const { spotUrl } = await import('../js/sign.js');
+  assert.equal(spotUrl('lake-chabot', 'https://example.github.io/dogs/index.html?debug=1#x'),
+    'https://example.github.io/dogs/index.html?spot=lake-chabot');
+  assert.equal(spotUrl('shinn-pond', 'https://example.org/'), 'https://example.org/?spot=shinn-pond');
+});
