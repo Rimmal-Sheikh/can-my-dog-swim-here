@@ -362,7 +362,10 @@ async function boot() {
   else refreshWeather();
 
   const deep = params.get('spot');
-  if (deep && spotById(deep)) openCard(deep);
+  if (deep && spotById(deep)) {
+    openCard(deep);
+    if (params.get('sign') === '1') openSign(spotById(deep)); // ?spot=id&sign=1 opens the printable sign
+  }
 }
 
 if (document.readyState === 'complete') boot();
