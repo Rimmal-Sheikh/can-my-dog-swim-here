@@ -1,53 +1,132 @@
 // Bottom sheet: status card, report form and list view.
 import { TIERS, TIER_ORDER, COPY, COMMUNITY, WEATHER } from './config.js';
 import { fmtDate, currentAdvisories } from './status.js';
+import { createSpring, project, rubberband, nearest, velocityFrom } from './spring.js';
 
 const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ---------- sheet controller ----------
+// A physical sheet (Apple "Designing Fluid Interfaces"): it tracks the finger 1:1, rubber-bands past
+// the top, projects a flick's momentum to pick a resting point, hands the release velocity to a
+// spring, and can be grabbed again mid-flight. Phones: slides on Y. Desktop: slides in from the right
+// and leaves the same way. Reduced motion: a short cross-fade instead.
+const SHEET_SPRING = { damping: 1, response: 0.35 };     // calm default: no overshoot
+const FLICK_SPRING = { damping: 0.85, response: 0.32 };  // a little life only after a real flick
 let returnFocus = null;
 let onCloseCb = () => {};
+let spring = null;
+let closing = false;
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop = () => matchMedia('(min-width: 768px)').matches;
+
+/** Off-screen distance for the current layout (sheet height on phones, width + margin on desktop). */
+function offscreen() {
+  const sheet = $('sheet');
+  return desktop() ? sheet.offsetWidth + 24 : sheet.offsetHeight + 12;
+}
+
+function paint(v) {
+  const sheet = $('sheet');
+  if (reduce()) { sheet.style.transform = ''; return; }
+  sheet.style.transform = desktop() ? `translate3d(${v}px,0,0)` : `translate3d(0,${v}px,0)`;
+  // Material dims a little as it leaves, so the map underneath comes forward.
+  sheet.style.opacity = desktop() ? String(1 - Math.min(1, Math.max(0, v / offscreen())) * 0.6) : '';
+}
+
+function settle(v) {
+  if (closing && v >= offscreen() - 1) finishClose();
+}
 
 export function initSheet({ onClose }) {
   onCloseCb = onClose || (() => {});
+  spring = createSpring({ value: 0, onUpdate: paint, onRest: settle });
   $('sheet-close').addEventListener('click', closeSheet);
 
-  // swipe / drag down on the grip to close
   const sheet = $('sheet');
   const grip = $('sheet-grip');
-  let startY = null;
-  grip.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
-    startY = e.clientY; sheet.classList.add('dragging'); grip.setPointerCapture(e.pointerId);
-  });
-  grip.addEventListener('pointermove', (e) => {
-    if (startY === null) return;
-    const dy = Math.max(0, e.clientY - startY);
-    sheet.style.transform = `translateY(${dy}px)`;
-  });
-  const end = (e) => {
-    if (startY === null) return;
-    const dy = e.clientY - startY;
-    startY = null; sheet.classList.remove('dragging'); sheet.style.transform = '';
-    if (dy > 80) closeSheet();
+  const body = $('sheet-body');
+  let drag = null; // { startY, startV, samples, active }
+
+  const begin = (y) => {
+    drag = { startY: y, startV: spring.value, samples: [{ t: performance.now(), y }], active: false };
   };
+  const move = (y, force) => {
+    if (!drag) return false;
+    const dy = y - drag.startY;
+    if (!drag.active) {
+      // hysteresis: commit to a drag only after ~8px, and (from the body) only downward at scroll top
+      if (Math.abs(dy) < 8 && !force) return false;
+      if (!force && (dy < 0 || body.scrollTop > 0)) { drag = null; return false; }
+      drag.active = true; drag.startY = y; spring.stop(); sheet.classList.add('dragging');
+      if (closing) { closing = false; sheet.inert = false; }  // grabbed mid-close: it follows the finger
+      return true;
+    }
+    drag.samples.push({ t: performance.now(), y });
+    if (drag.samples.length > 8) drag.samples.shift();
+    const raw = drag.startV + (y - drag.startY);
+    spring.set(raw < 0 ? -rubberband(-raw, sheet.offsetHeight) : raw); // soft limit past fully open
+    return true;
+  };
+  const end = () => {
+    if (!drag) return;
+    const wasActive = drag.active; const v = velocityFrom(drag.samples);
+    drag = null; sheet.classList.remove('dragging');
+    if (!wasActive) return;
+    const off = offscreen();
+    const landing = spring.value + project(v);                    // where the flick is going
+    const target = nearest([0, off], landing);
+    const params = Math.abs(v) > 300 ? FLICK_SPRING : SHEET_SPRING;
+    if (target === off) closeSheet({ velocity: v, params });
+    else spring.to(0, params, v);                                 // velocity handoff: no seam
+  };
+
+  // Grip: pointer events, 1:1 from the first pixel.
+  grip.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button') || desktop() || reduce()) return;
+    grip.setPointerCapture(e.pointerId); begin(e.clientY); move(e.clientY, true);
+  });
+  grip.addEventListener('pointermove', (e) => { if (drag) move(e.clientY, true); });
   grip.addEventListener('pointerup', end);
   grip.addEventListener('pointercancel', end);
+
+  // Body: a downward pull at scroll top drags the sheet; anything else scrolls.
+  body.addEventListener('touchstart', (e) => {
+    if (desktop() || reduce() || e.touches.length > 1) return;
+    begin(e.touches[0].clientY);
+  }, { passive: true });
+  body.addEventListener('touchmove', (e) => {
+    if (drag && move(e.touches[0].clientY, false)) e.preventDefault();
+  }, { passive: false });
+  body.addEventListener('touchend', end);
+  body.addEventListener('touchcancel', end);
+
+  addEventListener('resize', () => { if (!sheet.hidden && !closing) spring.set(0); });
 }
 
-export function isOpen() { return !$('sheet').hidden; }
+export function isOpen() { return !$('sheet').hidden && !closing; }
 
 export function openSheet(html, { label, focus = true } = {}) {
   const sheet = $('sheet');
   const body = $('sheet-body');
-  if (sheet.hidden) returnFocus = document.activeElement;
+  const wasHidden = sheet.hidden;
+  if (wasHidden || closing) returnFocus = returnFocus || document.activeElement;
   body.innerHTML = html;
   body.scrollTop = 0;
   sheet.setAttribute('aria-label', label || 'Details');
   sheet.removeAttribute('aria-labelledby');
+  closing = false;
+  sheet.inert = false;
   sheet.hidden = false;
+  if (reduce()) {
+    sheet.classList.remove('fade-out'); spring.set(0);
+  } else if (wasHidden) {
+    spring.set(offscreen());          // start just off-screen, along the path it will leave by
+    spring.to(0, SHEET_SPRING);
+  } else {
+    spring.to(0, SHEET_SPRING);       // reopened mid-close: reverses from where it is
+  }
   if (focus) body.focus({ preventScroll: true });
 }
 
@@ -59,14 +138,30 @@ export function updateSheet(html) {
   body.scrollTop = top;
 }
 
-export function closeSheet() {
+export function closeSheet({ velocity, params } = {}) {
   const sheet = $('sheet');
-  if (sheet.hidden) return;
-  sheet.hidden = true;
-  $('sheet-body').innerHTML = '';
+  if (sheet.hidden || closing) return;
+  closing = true;
+  sheet.inert = true;               // logically closed at once: no focus or clicks inside
   onCloseCb();
   if (returnFocus && document.contains(returnFocus)) returnFocus.focus({ preventScroll: true });
   returnFocus = null;
+  if (reduce()) {
+    sheet.classList.add('fade-out');
+    setTimeout(() => { if (closing) finishClose(); }, 180);
+    return;
+  }
+  spring.to(offscreen(), params || SHEET_SPRING, velocity);
+}
+
+function finishClose() {
+  const sheet = $('sheet');
+  closing = false;
+  sheet.hidden = true;
+  sheet.inert = false;
+  sheet.classList.remove('fade-out');
+  sheet.style.opacity = '';
+  $('sheet-body').innerHTML = '';
 }
 
 // ---------- status card ----------

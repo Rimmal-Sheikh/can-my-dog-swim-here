@@ -78,7 +78,10 @@ export function colourSpots(statusById) {
 export function fitAll(spots) {
   if (!map || spots.length < 2) return;
   map.invalidateSize();
-  map.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng])), { padding: [28, 28], animate: false });
+  // The top bar floats over the map, so keep spots clear of it.
+  map.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng])), {
+    paddingTopLeft: [28, chromeTop() + 28], paddingBottomRight: [28, 28], animate: false,
+  });
 }
 
 export function invalidateMap() { if (map) map.invalidateSize(); }
@@ -98,10 +101,12 @@ export function flyToSpot(spot) {
   else map.flyTo(center, target.zoom, { duration: 0.8 });
 }
 
+const chromeTop = () => document.querySelector('.topbar')?.offsetHeight || 0;
+
 function offsetForSheet(latlng, zoom) {
   const p = map.project(latlng, zoom);
-  if (window.innerWidth >= 768) p.x += 230;          // card sits on the right (430 px wide)
-  else p.y += window.innerHeight * 0.32;              // card sits at the bottom
+  if (window.innerWidth >= 768) { p.x += 230; p.y -= chromeTop() / 2; } // card on the right; bar on top
+  else p.y += window.innerHeight * 0.32 - chromeTop() / 2;                 // card at the bottom
   return map.unproject(p, zoom);
 }
 

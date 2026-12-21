@@ -49,7 +49,14 @@ export function openEmergency() {
     : COPY.vetSearchUrl;
   lastFocus = document.activeElement;
   const overlay = $('emergency');
+  anchorToSos(overlay);
+  // Grows out of the button that opened it (and goes back into it on close).
+  overlay.classList.remove('em-leave', 'em-animate');
+  overlay.classList.add('em-enter');
   overlay.hidden = false;
+  void overlay.offsetWidth;                       // commit the start frame
+  overlay.classList.add('em-animate');
+  overlay.classList.remove('em-enter');
   $('app').setAttribute('aria-hidden', 'true');
   $('app').inert = true;
   overlay.scrollTop = 0;
@@ -58,11 +65,28 @@ export function openEmergency() {
 
 export function closeEmergency() {
   const overlay = $('emergency');
-  if (overlay.hidden) return;
-  overlay.hidden = true;
+  if (overlay.hidden || overlay.classList.contains('em-leave')) return;
+  anchorToSos(overlay);
+  overlay.classList.add('em-animate', 'em-leave');
+  let done = false;
+  const finish = () => {
+    if (done || !overlay.classList.contains('em-leave')) return;
+    done = true;
+    overlay.hidden = true;
+    overlay.classList.remove('em-leave', 'em-animate');
+  };
+  const onEnd = (e) => { if (e.target === overlay) { overlay.removeEventListener('transitionend', onEnd); finish(); } };
+  overlay.addEventListener('transitionend', onEnd);
+  setTimeout(finish, 450);                        // fallback if no transition runs
   $('app').removeAttribute('aria-hidden');
   $('app').inert = false;
   if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
 }
 
-export const isEmergencyOpen = () => !$('emergency').hidden;
+export const isEmergencyOpen = () => !$('emergency').hidden && !$('emergency').classList.contains('em-leave');
+
+function anchorToSos(overlay) {
+  const r = $('sos-btn').getBoundingClientRect();
+  overlay.style.setProperty('--sos-x', `${r.left + r.width / 2}px`);
+  overlay.style.setProperty('--sos-y', `${r.top + r.height / 2}px`);
+}
