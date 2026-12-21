@@ -12,5 +12,15 @@
   {"id": "lake-merritt", "name": "Lake Merritt", "osmName": "Lake Merritt", "osmExclude": "channel", "city": "Oakland", "waterType": "lagoon", "lat": 37.803, "lng": -122.258},
   {"id": "berkeley-aquatic-park", "name": "Berkeley Aquatic Park", "osmName": "Aquatic Park", "city": "Berkeley", "waterType": "lagoon", "lat": 37.8616, "lng": -122.3005},
   {"id": "martinez-shoreline", "name": "Martinez Regional Shoreline", "osmName": "", "city": "Martinez", "waterType": "shoreline", "lat": 38.025, "lng": -122.1412},
-  {"id": "discovery-bay", "name": "Discovery Bay", "osmName": "", "city": "Discovery Bay", "waterType": "canal", "lat": 37.9023, "lng": -121.6093}
+  {"id": "discovery-bay", "name": "Discovery Bay", "osmName": "", "city": "Discovery Bay", "waterType": "canal", "lat": 37.9023, "lng": -121.6093},
+  {"id": "shadow-cliffs-arroyo", "name": "Shadow Cliffs Dog Area (Arroyo)", "osmName": "", "city": "Pleasanton", "waterType": "pond", "lat": 37.6674, "lng": -121.8395},
+  {"id": "delta-coves", "name": "Delta Coves", "osmName": "", "city": "Bethel Island", "waterType": "lagoon", "lat": 38.0153, "lng": -121.6282},
+  {"id": "franks-tract", "name": "Franks Tract", "osmName": "", "city": "Bethel Island", "waterType": "flooded island", "lat": 38.0462, "lng": -121.6052},
+  {"id": "pittsburg-waterfront", "name": "Pittsburg Marina & Riverview Park", "osmName": "", "city": "Pittsburg", "waterType": "river", "lat": 38.0394, "lng": -121.8862},
+  {"id": "wildcat-creek-tilden", "name": "Wildcat Creek (Tilden)", "osmName": "", "city": "Berkeley", "waterType": "creek", "lat": 37.8863, "lng": -122.2324},
+  {"id": "san-ramon-creek", "name": "San Ramon Creek", "osmName": "", "city": "Alamo", "waterType": "creek", "lat": 37.8497, "lng": -122.0311},
+  {"id": "briones", "name": "Briones Regional Park ponds", "osmName": "", "city": "Briones", "waterType": "pond", "lat": 37.9614, "lng": -122.1409},
+  {"id": "sunol", "name": "Sunol Wilderness ponds", "osmName": "", "city": "Sunol", "waterType": "pond", "lat": 37.5267, "lng": -121.818},
+  {"id": "lakeshore-park", "name": "Lakeshore Park", "osmName": "Lakeshore Park Lake", "city": "Newark", "waterType": "lake", "lat": 37.5532, "lng": -122.0355},
+  {"id": "miller-knox", "name": "Keller Beach (Miller/Knox)", "osmName": "", "city": "Richmond", "waterType": "beach", "lat": 37.9207, "lng": -122.387}
 ]

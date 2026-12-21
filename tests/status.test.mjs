@@ -395,3 +395,27 @@ test('Martinez Shoreline matcher keeps shoreline/marina reports, not other Marti
   assert.ok(!m('Hidden Valley Lake', 'Martinez, CA'));
   assert.ok(!m('Alhambra Creek', '725 Ward St Martinez, CA 94553'));
 });
+
+test('matchers for the ten added East Bay spots pick the right state records', async () => {
+  const { MATCHERS } = await import('../scripts/csv-to-status.mjs');
+  const which = (wb, lm = '') => Object.keys(MATCHERS).filter((k) => MATCHERS[k](wb, lm));
+  assert.deepEqual(which('Shadow Cliffs Arroyo', 'dog access area'), ['shadow-cliffs-arroyo']);
+  assert.deepEqual(which('Arroyo Valle', 'Arroyo Valle upstream of Shadow Cliffs Regional Park'), ['shadow-cliffs-arroyo']);
+  assert.deepEqual(which('Shadow Cliffs Lake'), ['shadow-cliffs']);
+  assert.deepEqual(which('Delta Coves', 'Isle Place'), ['delta-coves']);
+  assert.deepEqual(which('Delta coves', 'Entire cove'), ['delta-coves']);
+  assert.deepEqual(which('Bethel Island', 'Stone Rd. and Sea Drift Dr.'), ['delta-coves']);
+  assert.deepEqual(which("Frank's Tract", 'Mid Tract (FRK)'), ['franks-tract']);
+  assert.deepEqual(which('San Joaquin River', 'New York Point'), ['pittsburg-waterfront']);
+  assert.deepEqual(which('San Joaquin River', 'Pittsburgh Marina'), ['pittsburg-waterfront']);
+  assert.deepEqual(which('San Joaquin River', 'Eddos Boat Ramp'), []);
+  assert.deepEqual(which('Wildcat Creek', 'Tilden Regional Park'), ['wildcat-creek-tilden']);
+  assert.deepEqual(which('San Ramon Creek', 'Alamo Sq. Bridge'), ['san-ramon-creek']);
+  assert.deepEqual(which('Briones Regional Park', 'pond on Pine Tree Trail'), ['briones']);
+  assert.deepEqual(which('Bear Creek', 'Bear Creek, 500m US of parking lot'), ['briones']);
+  assert.deepEqual(which('High Valley Pond', 'near Indian Joe Creek Sunol Regional Wilderness'), ['sunol']);
+  assert.deepEqual(which('Lakeshore Lake', 'at Lake Blvd and Channel Dr'), ['lakeshore-park']);
+  assert.deepEqual(which('Lakeshore Park', 'Pond Boat Launch'), ['lakeshore-park']);
+  assert.deepEqual(which('San Francisco Bay, Central', 'Point Richmond Pier'), ['miller-knox']);
+  assert.deepEqual(which('San Francisco Bay, Central', 'Berkeley Marina'), []);
+});

@@ -12,8 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const QUERY = `[out:json][timeout:25];
 (
-  way["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park"](37.45,-122.35,38.05,-121.55);
-  relation["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park"](37.45,-122.35,38.05,-121.55);
+  way["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park|Lakeshore Park"](37.45,-122.35,38.05,-121.55);
+  relation["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park|Lakeshore Park"](37.45,-122.35,38.05,-121.55);
 );
 out geom;`;
 

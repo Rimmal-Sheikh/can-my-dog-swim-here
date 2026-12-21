@@ -38,6 +38,17 @@ export const MATCHERS = {
   // Shoreline park, marina and the strait off it; not other Martinez water (Hidden Valley Lake, Alhambra Creek).
   'martinez-shoreline': (wb, lm) => /martinez (regional )?shoreline|martinez marina|radke/i.test(`${wb} ${lm}`),
   'discovery-bay': (wb) => /^discovery bay( marina)?$/i.test(wb.trim()),
+  // Added Dec 2026: public, dog-frequented places with their own state records.
+  'shadow-cliffs-arroyo': (wb, lm) => /shadow cliffs arroyo/i.test(wb) || (/arroyo valle/i.test(wb) && /shadow cliffs/i.test(lm)),
+  'delta-coves': (wb) => /delta coves|bethel island/i.test(wb),
+  'franks-tract': (wb) => /frank'?s tract/i.test(wb),
+  'pittsburg-waterfront': (wb, lm) => /san joaquin/i.test(wb) && /new york point|pittsburg|riverview/i.test(lm),
+  'wildcat-creek-tilden': (wb) => /wildcat creek/i.test(wb),
+  'san-ramon-creek': (wb) => /san ramon creek/i.test(wb),
+  'briones': (wb, lm) => /briones/i.test(wb) || (/bear creek/i.test(wb) && /parking lot|briones/i.test(lm)),
+  'sunol': (wb, lm) => /high valley pond/i.test(wb) || /sunol/i.test(lm),
+  'lakeshore-park': (wb) => /lakeshore (lake|park)/i.test(wb),
+  'miller-knox': (wb, lm) => /san francisco bay/i.test(wb) && /point richmond|keller beach|miller.?knox|ferry point/i.test(lm),
 };
 
 /** Minimal RFC 4180 CSV parser: quotes, escaped quotes, commas and newlines in fields, BOM. */

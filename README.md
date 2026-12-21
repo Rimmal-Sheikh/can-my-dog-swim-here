@@ -4,7 +4,7 @@ A mobile-first web app that tells dog owners in California's East Bay (Alameda a
 
 **The app never says "safe".** The lowest status is "No reports", always paired with "That doesn't mean safe. Look before your dog goes in."
 
-**All advisories are real.** They come from the California State Water Board's bloom reports (exported 18 Dec 2026) and from the East Bay Regional Park District's posted advisories (checked 20 Dec 2026, Pacific time). The app covers 14 East Bay water bodies. Each card lists the official records behind its status, with record numbers and links.
+**All advisories are real.** They come from the California State Water Board's bloom reports (exported 18 Dec 2026) and from the East Bay Regional Park District's posted advisories (checked 20 Dec 2026, Pacific time). The app covers 24 East Bay water bodies. Each card lists the official records behind its status, with record numbers and links.
 
 ---
 
@@ -52,7 +52,14 @@ node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → d
 
 ### Current outline coverage
 
-10 outlines for 9 spots. **Quarry Lakes**, **Alameda South Shore Beach**, **Berkeley Aquatic Park**, **Martinez Regional Shoreline** and **Discovery Bay** stay as circle markers. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the name query can't match them. The shoreline spots aren't single named water bodies. Lake Temescal also matches its "Sediment Detention Pond", and both get the same status. Lake Merritt uses `"osmExclude": "channel"` so the estuary channel isn't drawn as part of the lake. The query was widened beyond the original spec to cover the six spots added later.
+11 outlines for 10 spots (Lakeshore Park added). The other 14 spots are circle markers: Quarry Lakes, the shoreline and bay spots, the creeks, and ponds that are unnamed in OSM. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the name query can't match them. The shoreline spots aren't single named water bodies. Lake Temescal also matches its "Sediment Detention Pond", and both get the same status. Lake Merritt uses `"osmExclude": "channel"` so the estuary channel isn't drawn as part of the lake. The query was widened beyond the original spec to cover the six spots added later.
+
+### Spots added in December 2026
+
+Ten public, dog-frequented places that have their own State Water Board records (matchers in `scripts/csv-to-status.mjs`, tested):
+Shadow Cliffs Dog Area (Arroyo), Delta Coves, Franks Tract, Pittsburg Marina & Riverview Park, Wildcat Creek (Tilden), San Ramon Creek (Alamo), Briones Regional Park ponds, Sunol Wilderness ponds, Lakeshore Park (Newark) and Keller Beach (Miller/Knox).
+Shadow Cliffs Arroyo and Keller Beach also carry the park district's 20 Dec 2026 "No advisory posted". Pins were checked against OSM and the report coordinates.
+Left out on purpose: private ponds (HOA, golf courses, a livestock tank), water-project intakes (Clifton Court, West Canal), Los Vaqueros (no body contact allowed), and reports with no advisory or sign recorded (e.g. Las Trampas Creek, Aug 2026).
 
 ### Pin placement (checked 21 Dec 2026)
 

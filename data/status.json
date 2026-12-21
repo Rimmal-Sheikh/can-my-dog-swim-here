@@ -2110,5 +2110,400 @@
         "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
       }
     ]
+  },
+  "shadow-cliffs-arroyo": {
+    "history": "A Caution advisory was recommended at the arroyo's dog access area in September 2020 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Shadow Cliffs Arroyo",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Shadow Cliffs Arroyo",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "None",
+        "start": "2016-06-01",
+        "end": "2016-12-31",
+        "location": "case-25",
+        "detail": "Arroyo Valle upstream of Shadow Cliffs Regional Park",
+        "record": "Bloom report 1425",
+        "observed": "2016-06-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-08-28",
+        "end": "2017-12-31",
+        "location": "case-76",
+        "detail": "Arroyo Valle upstream of Shadow Cliffs Regional Park",
+        "record": "Bloom report 1639",
+        "observed": "2017-08-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-08-27",
+        "end": "2018-12-31",
+        "location": "case-169",
+        "detail": "Shadow Cliffs Arroyo",
+        "record": "Bloom report 1847",
+        "observed": "2018-08-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-09-02",
+        "end": "2020-12-31",
+        "location": "case-409",
+        "detail": "Shadow Cliffs Arroyo, Dog Access area",
+        "record": "Bloom report 2434",
+        "observed": "2020-08-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-03",
+        "end": "2022-12-31",
+        "location": "case-939",
+        "detail": "dog access area",
+        "record": "Bloom report 3292",
+        "observed": "2022-01-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1217",
+        "detail": "dog access area",
+        "record": "Bloom report 3969",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "delta-coves": {
+    "history": "Caution advisories were recommended in the coves in 2023, 2025 and July 2026 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2021-06-11",
+        "end": "2021-12-31",
+        "location": "case-718",
+        "detail": "marina, near Bethel Island",
+        "record": "Bloom report 2761",
+        "observed": "2021-06-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-06-27",
+        "end": null,
+        "location": "case-1331",
+        "detail": "Delta coves",
+        "record": "Bloom report 4190",
+        "observed": "2023-06-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "Visual observation",
+        "start": "2023-07-17",
+        "end": null,
+        "location": "case-1331",
+        "detail": "Navigators Place Cove",
+        "record": "Bloom report 4273",
+        "observed": "2023-07-16",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-07-26",
+        "end": null,
+        "location": "case-1383",
+        "detail": "Stone Rd. and Sea Drift Dr.",
+        "record": "Bloom report 4290",
+        "observed": "2023-07-26",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2025-07-28",
+        "end": null,
+        "location": "case-1331",
+        "detail": "near Sea Gate Pl and across entire cove",
+        "record": "Bloom report 4924",
+        "observed": "2025-07-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2025-08-04",
+        "end": null,
+        "location": "case-1331",
+        "detail": "Corner of Point Place/Delta Coves Drive",
+        "record": "Bloom report 4938",
+        "observed": "2025-08-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2025-08-14",
+        "end": null,
+        "location": "case-1331",
+        "detail": "Entire cove near Bethel Island",
+        "record": "Bloom report 4925",
+        "observed": "2025-07-26",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-07-27",
+        "end": null,
+        "location": "case-1331",
+        "detail": "North",
+        "record": "Bloom report 5236",
+        "observed": "2026-07-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "franks-tract": {
+    "history": "Caution advisories were recommended mid-tract in September 2021 and August 2022 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2021-09-01",
+        "end": "2021-12-31",
+        "location": "case-623",
+        "detail": "Frank's Tract",
+        "record": "Bloom report 3001",
+        "observed": "2021-08-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "General awareness",
+        "start": "2022-07-22",
+        "end": "2022-11-19",
+        "location": "case-1103",
+        "detail": "Mid Tract (FRK)",
+        "record": "Bloom report 3580",
+        "observed": "2022-07-13",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-08-01",
+        "end": "2022-09-01",
+        "location": "case-1103",
+        "detail": "Middle of Frank's Tract",
+        "record": "Bloom report 3573",
+        "observed": "2022-07-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "General awareness",
+        "start": "2022-08-03",
+        "end": "2022-09-03",
+        "location": "case-1103",
+        "detail": "Mid-Tract (D19)",
+        "record": "Bloom report 3578",
+        "observed": "2022-07-19",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-05-23",
+        "end": "2023-12-31",
+        "location": "case-1296",
+        "detail": "Frank's Tract near Russo's Landing",
+        "record": "Bloom report 4116",
+        "observed": "2023-05-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "pittsburg-waterfront": {
+    "history": "A Danger advisory was recommended at New York Point in August 2018, and a Caution advisory at the Pittsburg Marina in July 2022 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Danger",
+        "start": "2018-08-01",
+        "end": "2018-12-31",
+        "location": "case-254",
+        "detail": "New York Point",
+        "record": "Bloom report 1831",
+        "observed": "2018-07-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-07-18",
+        "end": null,
+        "location": "case-1113",
+        "detail": "Pittsburgh Marina",
+        "record": "Bloom report 3604",
+        "observed": "2022-07-18",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "wildcat-creek-tilden": {
+    "history": "A Caution advisory was recommended on Wildcat Creek in Tilden Regional Park in July 2025 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2025-07-10",
+        "end": null,
+        "location": "case-1642",
+        "detail": "Tilden Regional Park",
+        "record": "Bloom report 4900",
+        "observed": null,
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "san-ramon-creek": {
+    "history": "A Caution advisory was recommended at the Alamo Square bridge in October 2024 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2024-10-18",
+        "end": null,
+        "location": "case-1568",
+        "detail": "Alamo Sq. Bridge, Alamo, Ca 94507",
+        "record": "Bloom report 4718",
+        "observed": "2024-10-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "briones": {
+    "history": "A bloom was reported in a pond on the Pine Tree Trail in January 2025 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2024-05-03",
+        "end": null,
+        "location": "case-1467",
+        "detail": "Bear Creek, 500m US of parking lot, 40m above confluence with trib; RMC 206R00055",
+        "record": "Bloom report 4462",
+        "observed": "2024-04-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "Visual observation",
+        "start": "2025-01-13",
+        "end": null,
+        "location": "case-1581",
+        "detail": "pond on Pine Tree Trail",
+        "record": "Bloom report 4756",
+        "observed": "2025-01-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "sunol": {
+    "history": "A Danger advisory was recommended at High Valley Pond, near Indian Joe Creek, in October 2021 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Danger",
+        "start": "2021-10-14",
+        "end": "2021-12-31",
+        "location": "case-738",
+        "detail": "near Indian Joe Creek Sunol Regional Wilderness",
+        "record": "Bloom report 3081",
+        "observed": "2021-10-13",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "lakeshore-park": {
+    "history": "Blooms were reported on the lake in September 2021 and at the boat launch in April 2024 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "label": "Visual observation",
+        "start": "2024-04-29",
+        "end": null,
+        "location": "case-1461",
+        "detail": "Pond Boat Launch",
+        "record": "Bloom report 4453",
+        "observed": "2024-04-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "miller-knox": {
+    "history": "A Caution advisory was recommended at the Point Richmond pier, in the same park, in August 2022 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Keller Beach at Miller/Knox Regional Shoreline",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Keller Beach at Miller/Knox Regional Shoreline",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-08-25",
+        "end": "2022-08-25",
+        "location": "case-1137",
+        "detail": "Point Richmond Pier",
+        "record": "Bloom report 3659",
+        "observed": "2022-08-19",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   }
 }
