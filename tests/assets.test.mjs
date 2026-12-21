@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { computeAssets, renderBlock } from '../scripts/stamp.mjs';
+import { computeAssets, renderBlock, render } from '../scripts/stamp.mjs';
 import { assetUrl } from '../js/assets.js';
 
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 test('index.html asset fingerprints are current (run: node scripts/stamp.mjs)', () => {
   const html = readFileSync(root + 'index.html', 'utf8');
   assert.ok(html.includes(renderBlock(computeAssets(root))), 'index.html is stale: run node scripts/stamp.mjs');
+  const { index, sw } = render(root);
+  assert.equal(index, html, 'index.html is stale: run node scripts/stamp.mjs');
+  assert.equal(sw, readFileSync(root + 'sw.js', 'utf8'), 'sw.js precache list is stale: run node scripts/stamp.mjs');
 });
 
 test('the import map covers every module, the stylesheet and every data file', () => {

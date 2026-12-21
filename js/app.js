@@ -2,7 +2,7 @@
 import { TIERS, COPY, COMMUNITY } from './config.js';
 import { getStatus, fmtDate, fmtDateLong } from './status.js';
 import { assetUrl } from './assets.js';
-import { liveWeather, replayWeather, loadWeatherCache, heatWaveWindow, todayISO } from './weather.js';
+import { liveWeatherAll, replayWeather, loadWeatherCache, heatWaveWindow, todayISO } from './weather.js';
 import { createStore, makeReport, photos } from './reports.js';
 import { createReplay, sliderMax, dateToIndex } from './replay.js';
 import { initMap, drawSpots, colourSpots, flyToSpot, showYou, renderLegend, invalidateMap, fitAll } from './map.js';
@@ -55,7 +55,7 @@ async function refreshWeather() {
   const token = ++weatherToken;
   const date = asOf();
   const live = !replay.state().on;
-  const pending = [];
+  const liveSpots = [];
   state.spots.forEach((spot, i) => {
     if ((state.heatSim || state.simReplay) && !live) {
       // replay: the deterministic synthetic summer (hot, dry spell 14-28 Jul), labelled "Simulated weather"
@@ -71,15 +71,18 @@ async function refreshWeather() {
     } else {
       state.weather[spot.id] = null;
       state.weatherState[spot.id] = 'loading';
-      pending.push(liveWeather(spot).then((wx) => {
-        if (token !== weatherToken) return;
-        state.weather[spot.id] = wx;
-        state.weatherState[spot.id] = wx ? 'ok' : 'unavailable';
-      }));
+      liveSpots.push(spot);
     }
   });
   recompute();
-  if (pending.length) { await Promise.all(pending); if (token === weatherToken) recompute(); }
+  if (!liveSpots.length) return;
+  const all = await liveWeatherAll(liveSpots);   // one request for every spot
+  if (token !== weatherToken) return;
+  for (const spot of liveSpots) {
+    state.weather[spot.id] = all[spot.id];
+    state.weatherState[spot.id] = all[spot.id] ? 'ok' : 'unavailable';
+  }
+  recompute();
 }
 
 function recompute() {
@@ -372,6 +375,22 @@ async function boot() {
     if (params.get('sign') === '1') openSign(spotById(deep)); // ?spot=id&sign=1 opens the printable sign
   }
 }
+
+// ---------- offline ----------
+// sw.js keeps the app, data, emergency steps and viewed map tiles available with no signal.
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => { /* offline support is a bonus, never a blocker */ });
+}
+function showConnection() {
+  const note = document.getElementById('offline-note');
+  if (note) note.hidden = navigator.onLine;
+}
+window.addEventListener('offline', showConnection);
+window.addEventListener('online', () => {
+  showConnection();
+  if (state.spots.length && Object.values(state.weatherState).includes('unavailable')) refreshWeather();
+});
+showConnection();
 
 if (document.readyState === 'complete') boot();
 else window.addEventListener('load', boot);

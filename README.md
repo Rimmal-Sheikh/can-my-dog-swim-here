@@ -47,6 +47,10 @@ node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → d
 node scripts/stamp.mjs               # REQUIRED before every deploy: fingerprints js/, css/, data/ into index.html
 ```
 
+**Offline:** `sw.js` (a service worker) saves the page, every fingerprinted file, the map and QR libraries, and up to 400 viewed map tiles. After one visit, the map, advisories and emergency steps work with no signal. The page itself is fetched fresh whenever there's a connection, so updates still arrive. Live weather is never served from the cache: offline, it shows "Weather unavailable" rather than old days as if current. `stamp.mjs` writes the precache list into `sw.js`.
+
+**Weather:** all spots are fetched in one Open-Meteo request (comma-separated coordinates), cached for an hour per browser session.
+
 **Why `stamp.mjs`:** GitHub Pages lets browsers cache files for 10 minutes. Without fingerprints, a visitor right after a deploy could get new code with old modules or data, and the app can break. `stamp.mjs` puts a content hash on every URL (an import map for modules, `window.ASSET_V` for data, plus `modulepreload` so modules download in parallel). `node --test` fails if you forget to run it.
 
 - `fetch-weather.mjs` must be re-run whenever a spot's coordinates change. The browser never calls the archive API.
@@ -99,7 +103,13 @@ Each spot has `history`, `historySource` and `advisories`. Each advisory record 
 The card's **Official records** section lists every record up to the shown date and marks the ones "In force".
 
 **To refresh**
-1. Download the current "FHAB Bloom Reports CSV" from https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec. The file name changes with each export; the spec's old link now returns 404.
+**Automatic (state records):** `.github/workflows/refresh-data.yml` runs every Monday. It finds the current "FHAB Bloom Reports" CSV through the data.ca.gov API (`scripts/download-bloom-csv.mjs`, which refuses a truncated or unfamiliar file), rebuilds `data/status.json`, re-fingerprints, runs every test, and commits only if records changed. A failed test stops the deploy. Run it any time from the repo's Actions tab ("Run workflow").
+
+**By hand (park district postings):** the EBRPD advisory page has no feed, so its snapshot records are still updated by hand. Do it at least monthly in bloom season (June–October): records with no end date stop counting after a year, but a stale "Danger" would show for up to that long.
+
+To run the state refresh locally:
+
+1. `node scripts/download-bloom-csv.mjs bloom-report.csv` (or download "FHAB Bloom Reports" from https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec; the file name changes with each export).
 2. Run `node scripts/csv-to-status.mjs path/to/bloom-report.csv --write`. This replaces only the State Water Board records.
 3. Check the park district page and update the `"scope": "all"` records and their `checked` date by hand.
 4. To add a spot: add it to `data/spots.json` and add a matcher in `MATCHERS`. Then re-run all three scripts.

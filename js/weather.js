@@ -76,36 +76,59 @@ export function replayWeather(spotId, spotIndex, asOf, { forceSynthetic = false 
   return { days, simulated: true, source: 'Simulated weather' };
 }
 
-// ---------- live ----------
-const memCache = new Map();
+// ---------- live: one request for every spot ----------
+const BATCH_KEY = 'cmdsh.wx.batch.v1';
+let memBatch = null;
 
-/** Live 7 past days for a spot. Returns { days, simulated:false } or null if unavailable. */
-export async function liveWeather(spot) {
-  const key = `cmdsh.wx.${spot.id}`;
-  const now = Date.now();
-  const hit = memCache.get(key) || readSession(key);
-  if (hit && now - hit.t < WEATHER.liveCacheMs) { memCache.set(key, hit); return hit.value; }
+/** One Open-Meteo URL for all spots (comma-separated coordinates). */
+export function batchWeatherUrl(spots) {
+  const lats = spots.map((s) => s.lat).join(',');
+  const lngs = spots.map((s) => s.lng).join(',');
+  return WEATHER.liveUrl(lats, lngs);
+}
 
+/** Split an Open-Meteo reply (array for many locations, object for one) into { [spotId]: value|null }. */
+export function splitBatchWeather(json, spots, today) {
+  const list = Array.isArray(json) ? json : [json];
+  const out = {};
+  spots.forEach((spot, i) => {
+    out[spot.id] = list.length === spots.length ? toValue(list[i], today) : null;
+  });
+  return out;
+}
+
+function toValue(j, today) {
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 8000);
-    const r = await fetch(WEATHER.liveUrl(spot.lat, spot.lng), { signal: ctrl.signal });
-    clearTimeout(timer);
-    if (!r.ok) throw new Error(String(r.status));
-    const j = await r.json();
-    const today = todayISO();
     const all = j.daily.time.map((date, i) => ({
       date, tmaxF: j.daily.temperature_2m_max[i], rainIn: j.daily.precipitation_sum[i] ?? 0,
     }));
     const days = all.filter((d) => d.date < today && Number.isFinite(d.tmaxF)).slice(-WEATHER.windowDays);
-    if (days.length < WEATHER.windowDays) throw new Error('incomplete');
-    const value = { days, simulated: false, source: 'Open-Meteo' };
-    const entry = { t: now, value };
-    memCache.set(key, entry);
-    try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch { /* private mode */ }
+    return days.length < WEATHER.windowDays ? null : { days, simulated: false, source: 'Open-Meteo' };
+  } catch {
+    return null;
+  }
+}
+
+/** Live 7 past days for every spot in ONE request. Returns { [spotId]: value|null } (null = unavailable). */
+export async function liveWeatherAll(spots) {
+  const ids = spots.map((s) => s.id).join(',');
+  const now = Date.now();
+  const hit = memBatch || readSession(BATCH_KEY);
+  if (hit && hit.ids === ids && now - hit.t < WEATHER.liveCacheMs) { memBatch = hit; return hit.value; }
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    const r = await fetch(batchWeatherUrl(spots), { signal: ctrl.signal });
+    clearTimeout(timer);
+    if (!r.ok) throw new Error(String(r.status));
+    const value = splitBatchWeather(await r.json(), spots, todayISO());
+    if (Object.values(value).some(Boolean)) {
+      memBatch = { t: now, ids, value };
+      try { sessionStorage.setItem(BATCH_KEY, JSON.stringify(memBatch)); } catch { /* private mode */ }
+    }
     return value;
   } catch {
-    return null; // caller shows "Weather unavailable right now"
+    return Object.fromEntries(spots.map((s) => [s.id, null])); // caller shows "Weather unavailable right now"
   }
 }
 

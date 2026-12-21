@@ -39,17 +39,39 @@ export function renderBlock(a) {
   ].join('\n');
 }
 
-export function stamp(root) {
-  const file = root + 'index.html';
-  const html = readFileSync(file, 'utf8');
+// The libraries index.html loads from CDNs: precached so the map and QR signs work offline.
+export function cdnUrls(html) {
+  return [...html.matchAll(/(?:src|href)="(https:\/\/(?:unpkg\.com|cdnjs\.cloudflare\.com)[^"]+)"/g)].map((m) => m[1]);
+}
+
+export function renderSwBlock(a, indexHtml) {
+  const files = Object.entries(a).map(([k, v]) => `./${k}?v=${v}`);
+  const precache = ['./', './favicon.svg', ...files, ...cdnUrls(indexHtml)];
+  const version = hash(indexHtml + JSON.stringify(precache));
+  return `/* precache:start */\nconst VERSION = '${version}';\nconst PRECACHE = ${JSON.stringify(precache, null, 2)};\n/* precache:end */`;
+}
+
+/** New contents of index.html and sw.js for the current files (no writing). */
+export function render(root) {
+  const a = computeAssets(root);
+  const html = readFileSync(root + 'index.html', 'utf8');
   const re = /<!-- assets:start[\s\S]*?<!-- assets:end -->/;
   if (!re.test(html)) throw new Error('index.html has no <!-- assets:start --> … <!-- assets:end --> block');
-  const next = html.replace(re, renderBlock(computeAssets(root)));
-  if (next !== html) writeFileSync(file, next);
-  return next !== html;
+  const index = html.replace(re, renderBlock(a));
+  const sw = readFileSync(root + 'sw.js', 'utf8').replace(/\/\* precache:start \*\/[\s\S]*?\/\* precache:end \*\//, renderSwBlock(a, index));
+  return { index, sw };
+}
+
+export function stamp(root) {
+  const { index, sw } = render(root);
+  let changed = false;
+  for (const [file, next] of [['index.html', index], ['sw.js', sw]]) {
+    if (readFileSync(root + file, 'utf8') !== next) { writeFileSync(root + file, next); changed = true; }
+  }
+  return changed;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const root = fileURLToPath(new URL('..', import.meta.url));
-  console.log(stamp(root) ? 'index.html: asset fingerprints updated' : 'index.html: already current');
+  console.log(stamp(root) ? 'index.html + sw.js: fingerprints updated' : 'index.html + sw.js: already current');
 }
