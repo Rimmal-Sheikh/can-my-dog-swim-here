@@ -1,6 +1,6 @@
 // Bottom sheet: status card, report form and list view.
 import { TIERS, TIER_ORDER, COPY, COMMUNITY, WEATHER } from './config.js';
-import { fmtDate } from './status.js';
+import { fmtDate, currentAdvisories } from './status.js';
 
 const $ = (id) => document.getElementById(id);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -100,6 +100,8 @@ export function renderCard(spot, status, wx, opts) {
     ${weatherSection(status, wx, opts)}
   </div>
 
+  ${recordsSection(opts.advisories || [], opts.asOf)}
+
   ${opts.history ? `<div class="section"><h3>History</h3><p style="margin:0">${esc(opts.history)}
     ${opts.historySource ? ` <a href="${esc(opts.historySource)}" target="_blank" rel="noopener">Source</a>` : ''}</p></div>` : ''}
 
@@ -114,6 +116,27 @@ export function renderCard(spot, status, wx, opts) {
     <button class="btn" type="button" data-action="share">🔗 Share</button>
   </div>
   <p class="card-foot">${COPY.footer}</p>`;
+}
+
+/** Official records (state bloom reports, park-district postings) up to asOf, newest first. */
+function recordsSection(advisories, asOf) {
+  const past = advisories.filter((a) => a.start && a.start <= asOf).sort((a, b) => (a.start < b.start ? 1 : -1));
+  if (!past.length) return '';
+  const current = new Set(currentAdvisories(advisories, asOf));
+  const line = (a) => {
+    const what = a.label || (a.tier === 'None' ? 'No advisory' : `${a.tier} advisory`);
+    const when = a.checked ? `posted as of ${fmtDate(a.checked)}` : fmtDate(a.start) + (a.end ? ` – ${fmtDate(a.end)}` : '');
+    const src = a.record ? `${a.source}, ${a.record}` : a.source;
+    return `<li${current.has(a) ? ' class="rec-current"' : ''}><strong>${esc(what)}</strong> · ${esc(when)}${a.detail ? ` · ${esc(a.detail)}` : ''}
+      <br><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(src)}</a>${current.has(a) ? ' <span class="tag tag-current">In force</span>' : ''}${a.demo ? ` <span class="tag tag-demo">${COPY.demoData}</span>` : ''}</li>`;
+  };
+  const first = past.slice(0, 4).map(line).join('');
+  const rest = past.slice(4);
+  return `<div class="section"><h3>Official records</h3>
+    <ul class="records">${first}</ul>
+    ${rest.length ? `<details class="records-more"><summary>Show ${rest.length} older record${rest.length > 1 ? 's' : ''}</summary><ul class="records">${rest.map(line).join('')}</ul></details>` : ''}
+    <p class="caption">State records rarely have end dates: the newest record in each case stays in force until a newer one replaces it.</p>
+  </div>`;
 }
 
 function afterReportBox() {

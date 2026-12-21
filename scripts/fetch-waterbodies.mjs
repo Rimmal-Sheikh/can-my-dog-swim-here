@@ -12,8 +12,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const QUERY = `[out:json][timeout:25];
 (
-  way["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza"](37.45,-122.35,37.95,-121.70);
-  relation["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza"](37.45,-122.35,37.95,-121.70);
+  way["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park"](37.45,-122.35,38.05,-121.55);
+  relation["natural"="water"]["name"~"Chabot|Shinn|Quarry|Del Valle|Shadow Cliffs|Temescal|Anza|Big Break|Contra Loma|Merritt|Aquatic Park"](37.45,-122.35,38.05,-121.55);
 );
 out geom;`;
 
@@ -39,12 +39,14 @@ export function toFeature(el) {
   return { type: 'Feature', properties: { name: el.tags?.name || '', osmId: `${el.type}/${el.id}` }, geometry };
 }
 
-/** Case-insensitive "includes" match of an OSM name against spots' osmName. Empty osmName never matches. */
+/** Case-insensitive "includes" match of an OSM name against spots' osmName. Empty osmName never matches;
+ *  names matching a spot's optional osmExclude pattern are skipped. */
 export function matchSpot(name, spots) {
   const n = String(name || '').toLowerCase().trim();
   if (!n) return null;
   for (const s of spots) {
     const o = String(s.osmName || '').toLowerCase().trim();
+    if (s.osmExclude && new RegExp(s.osmExclude, 'i').test(n)) continue;
     if (o && (n.includes(o) || o.includes(n))) return s.id;
   }
   return null;

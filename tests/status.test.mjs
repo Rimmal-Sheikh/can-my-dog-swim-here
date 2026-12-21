@@ -261,3 +261,115 @@ test('matchSpot: case-insensitive includes; empty osmName never matches', async 
   assert.equal(matchSpot('Some Other Pond', spots), null);
   assert.equal(matchSpot('', spots), null);
 });
+
+// --- real-data advisory semantics (state records have no end dates) ---
+const REC = (tier, start, location, extra = {}) =>
+  ({ tier, start, end: null, location, source: 'State Water Board record', url: 'https://example.org/r', ...extra });
+
+test('open-ended advisory (end: null) stays active after its start', () => {
+  assert.equal(getStatus({ ...base, asOf: '2026-12-01', advisories: [REC('Danger', '2026-04-09', 'case-1708')] }).tier, 'Danger');
+  assert.equal(getStatus({ ...base, asOf: '2026-04-08', advisories: [REC('Danger', '2026-04-09', 'case-1708')] }).tier, 'No reports');
+});
+
+test('a newer record in the same location replaces the older one (even if less severe)', () => {
+  const adv = [REC('Danger', '2023-01-01', 'case-1218'), REC('Caution', '2023-02-13', 'case-1218')];
+  assert.equal(getStatus({ ...base, advisories: adv }).tier, 'Caution');
+  // but before the newer record, the older one applies
+  assert.equal(getStatus({ ...base, asOf: '2023-02-01', advisories: adv }).tier, 'Danger');
+});
+
+test('a None record clears its location; other locations still count', () => {
+  const adv = [REC('Danger', '2024-07-07', 'case-1215'), REC('None', '2025-01-01', 'case-1215'), REC('Caution', '2024-02-09', 'case-1214')];
+  assert.equal(getStatus({ ...base, advisories: adv }).tier, 'Caution');
+  assert.equal(getStatus({ ...base, advisories: adv.slice(0, 2) }).tier, 'No reports');
+});
+
+test('across locations the most severe current record wins', () => {
+  const adv = [REC('Caution', '2023-02-13', 'case-1218'), REC('Danger', '2024-04-29', 'case-1460')];
+  const st = getStatus({ ...base, advisories: adv });
+  assert.equal(st.tier, 'Danger');
+  assert.match(st.reason, /^Danger advisory · State Water Board record · since 29 Apr 2024$/);
+  assert.equal(st.isDemo, false);
+});
+
+test('a park-district snapshot (scope "all") replaces every older record for the spot', () => {
+  const adv = [
+    REC('Danger', '2026-04-09', 'case-1708'),
+    REC('Caution', '2026-12-21', 'Horseshoe Lake', { scope: 'all', checked: '2026-12-21', source: 'East Bay Regional Park District' }),
+    REC('Caution', '2026-12-21', 'Rainbow Lake', { scope: 'all', checked: '2026-12-21', source: 'East Bay Regional Park District' }),
+  ];
+  assert.equal(getStatus({ ...base, asOf: '2026-07-25', advisories: adv }).tier, 'Danger');
+  const now = getStatus({ ...base, asOf: '2026-12-21', advisories: adv });
+  assert.equal(now.tier, 'Caution');
+  assert.equal(now.reason, 'Caution advisory · East Bay Regional Park District · posted as of 21 Dec 2026');
+});
+
+test('snapshot of "no advisory" gives No reports with the official source, still never "safe"', () => {
+  const adv = [REC('Caution', '2023-01-01', 'case-1216'),
+    REC('None', '2026-12-21', 'Lake Anza', { scope: 'all', checked: '2026-12-21', source: 'East Bay Regional Park District', url: 'https://ebparks.org/x' })];
+  const st = getStatus({ ...base, asOf: '2026-12-21', advisories: adv });
+  assert.equal(st.tier, 'No reports');
+  assert.equal(st.reason, 'No advisory posted · East Bay Regional Park District · as of 21 Dec 2026');
+  assert.equal(st.sourceUrl, 'https://ebparks.org/x');
+  // a neighbour report or bloom weather can still raise it
+  assert.equal(getStatus({ ...base, asOf: '2026-12-21', advisories: adv, communityReports: [{ spotId: 'shinn-pond', date: '2026-12-20' }] }).tier, 'Caution');
+});
+
+test('an explicit end date still ends an advisory', () => {
+  assert.equal(getStatus({ ...base, advisories: [REC('Warning', '2026-07-01', 'x', { end: '2026-07-20' })] }).tier, 'No reports');
+});
+
+// --- scripts/csv-to-status.mjs ---
+test('parseCSV handles quotes, commas and newlines inside fields, and a BOM', async () => {
+  const { parseCSV } = await import('../scripts/csv-to-status.mjs');
+  const rows = parseCSV('\uFEFFa,b,c\n1,"x, y","line1\nline2"\n2,"say ""hi""",\n');
+  assert.deepEqual(rows, [{ a: '1', b: 'x, y', c: 'line1\nline2' }, { a: '2', b: 'say "hi"', c: '' }]);
+});
+
+test('usDate parses M/D/YYYY with optional time; junk -> null', async () => {
+  const { usDate } = await import('../scripts/csv-to-status.mjs');
+  assert.equal(usDate('4/9/2026 12:00:00 AM'), '2026-04-09');
+  assert.equal(usDate('12/30/2022'), '2022-12-30');
+  assert.equal(usDate(''), null);
+  assert.equal(usDate('7/9/2555 1:00'), null); // obvious typo in the source data
+});
+
+test('tierOf: recommended advisory first, then the reported posted sign, else a raw label', async () => {
+  const { tierOf } = await import('../scripts/csv-to-status.mjs');
+  assert.deepEqual(tierOf({ Advisory_Recommended: 'Danger', Reported_Advisory_Types: '' }), { tier: 'Danger' });
+  assert.deepEqual(tierOf({ Advisory_Recommended: '', Reported_Advisory_Types: 'Caution' }), { tier: 'Caution' });
+  assert.deepEqual(tierOf({ Advisory_Recommended: 'NA - refer to Report Details', Reported_Advisory_Types: 'Danger' }), { tier: 'Danger' });
+  assert.deepEqual(tierOf({ Advisory_Recommended: 'None', Reported_Advisory_Types: 'Danger' }), { tier: 'None' });
+  assert.deepEqual(tierOf({ Advisory_Recommended: 'General awareness', Reported_Advisory_Types: '' }), { tier: 'None', label: 'General awareness' });
+  assert.deepEqual(tierOf({ Advisory_Recommended: '', Reported_Advisory_Types: 'General awareness' }), { tier: 'None', label: 'General awareness' });
+});
+
+test('toRecords: closed cases end at their case end date (or their last record); open cases stay open-ended', async () => {
+  const { toRecords } = await import('../scripts/csv-to-status.mjs');
+  const row = (o) => ({ County: 'Alameda', Water_Body_Name: 'Lake Anza', Landmark: '', Reported_Advisory_Types: '', AdvisoryEndDate: '', Case_End_Date: '', Case_Status: 'Open', Observation_Date: '', ...o });
+  const r = toRecords([
+    row({ Bloom_Report_ID: '1955', Case_ID: '266', Advisory_Recommended: 'Danger', AdvisoryStartDate: '5/24/2019', Case_Status: 'Closed', Case_End_Date: '12/31/2019 12:00:00 AM' }),
+    row({ Bloom_Report_ID: '10', Case_ID: '9', Advisory_Recommended: 'Caution', AdvisoryStartDate: '1/2/2020', Case_Status: 'Closed' }),
+    row({ Bloom_Report_ID: '11', Case_ID: '9', Advisory_Recommended: 'Caution', AdvisoryStartDate: '3/4/2020', Case_Status: 'Closed' }),
+    row({ Bloom_Report_ID: '3968', Case_ID: '1216', Advisory_Recommended: 'None', AdvisoryStartDate: '1/1/2023', Case_Status: 'Ongoing' }),
+    row({ County: 'Marin', Bloom_Report_ID: '99', Case_ID: '5', Advisory_Recommended: 'Danger', AdvisoryStartDate: '1/1/2026' }),
+  ])['lake-anza'];
+  assert.equal(r.length, 4);
+  assert.deepEqual(r.map((a) => [a.record, a.end]), [
+    ['Bloom report 1955', '2019-12-31'], ['Bloom report 10', '2020-03-04'], ['Bloom report 11', '2020-03-04'], ['Bloom report 3968', null]]);
+  assert.equal(getStatus({ ...base, asOf: '2026-07-25', advisories: r }).tier, 'No reports');
+  assert.equal(getStatus({ ...base, asOf: '2019-07-01', advisories: r }).tier, 'Danger');
+});
+
+test('a labelled non-tier record (e.g. "General awareness") is named in the No reports reason', () => {
+  const st = getStatus({ ...base, asOf: '2026-07-01', advisories: [REC('None', '2026-06-28', 'case-1301', { label: 'General awareness' })] });
+  assert.equal(st.tier, 'No reports');
+  assert.equal(st.reason, 'General awareness · State Water Board record · since 28 Jun 2026');
+});
+
+test('matchSpot honours an optional osmExclude pattern', async () => {
+  const { matchSpot } = await import('../scripts/fetch-waterbodies.mjs');
+  const spots = [{ id: 'lake-merritt', osmName: 'Lake Merritt', osmExclude: 'channel' }];
+  assert.equal(matchSpot('Lake Merritt', spots), 'lake-merritt');
+  assert.equal(matchSpot('Lake Merritt-Oakland Estuary Channel', spots), null);
+});

@@ -4,7 +4,7 @@ A mobile-first web app that tells dog owners in California's East Bay (Alameda a
 
 **The app never says "safe".** The lowest status is "No reports", always paired with "That doesn't mean safe. Look before your dog goes in."
 
-> ⚠️ **Demo data.** Every advisory in `data/status.json` marked `"demo": true` is a **placeholder** for the summer 2026 replay. The UI tags these "Demo data". Replace them with real entries before presenting (see "Updating official advisories"). The `history` notes are real and sourced.
+**All advisories are real.** They come from the California State Water Board's bloom reports (exported 18 Dec 2026) and from the East Bay Regional Park District's posted advisories (checked 20 Dec 2026, Pacific time). The app covers 14 East Bay water bodies. Each card lists the official records behind its status, with record numbers and links.
 
 ---
 
@@ -38,9 +38,10 @@ node --test
 
 ## Scripts
 
-Both are Node 18+ with no dependencies.
+All three are Node 18+ with no dependencies.
 
 ```bash
+node scripts/csv-to-status.mjs bloom-report.csv --write   # state bloom records → data/status.json
 node scripts/fetch-weather.mjs       # Open-Meteo archive, 24 Jun–31 Aug 2026 → data/weather-cache.json
 node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → data/waterbodies.geojson
 ```
@@ -51,19 +52,37 @@ node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → d
 
 ### Current outline coverage
 
-7 outlines for 6 spots. **Quarry Lakes** and **Alameda South Shore Lagoon** stay as circle markers. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the spec's name query can't match them. Lake Temescal also matches its "Sediment Detention Pond"; both get the same status.
+10 outlines for 9 spots. **Quarry Lakes**, **Alameda South Shore Lagoon**, **Berkeley Aquatic Park**, **Martinez Regional Shoreline** and **Discovery Bay** stay as circle markers. The Quarry Lakes ponds are named "Horseshoe Lake", "Willow Slough" and so on in OSM, so the name query can't match them. The shoreline spots aren't single named water bodies. Lake Temescal also matches its "Sediment Detention Pond", and both get the same status. Lake Merritt uses `"osmExclude": "channel"` so the estuary channel isn't drawn as part of the lake. The query was widened beyond the original spec to cover the six spots added later.
 
-## Updating official advisories (`data/status.json`)
+## Official advisories (`data/status.json`)
 
-Shape: `{ "<spotId>": { "history", "historySource", "advisories": [ { "tier": "Danger|Warning|Caution", "start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "source", "url", "demo" } ] } }`
+Each spot has `history`, `historySource` and `advisories`. Each advisory record looks like this:
 
-1. Download the State Water Board bloom reports CSV (do **not** fetch it from the browser):
-   https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec/resource/c6a36b91-ad38-4611-8750-87ee99e497dd/download/bloom-report.csv
-2. Filter to Alameda and Contra Costa counties, June–September 2026, and match water body names to the spot ids in `data/spots.json`.
-3. Cross-check against the East Bay Regional Park District status page: https://ebparks.org/natural-resources/water-quality/blue-green-algae
-4. For each real advisory, add an entry with the official tier, dates, source and URL, and **remove `"demo": true`** (or set it to `false`). Delete the placeholder entries.
+```json
+{ "tier": "Danger|Warning|Caution|None", "label": "General awareness", "start": "2026-04-09", "end": null,
+  "location": "case-1708", "detail": "Lago Los Osos…", "record": "Bloom report 5055",
+  "source": "State Water Board record", "url": "https://data.ca.gov/dataset/…" }
+```
 
-`scripts/csv-to-status.mjs` (the optional helper in the spec) **was not written**: the CSV was not available locally, and the spec says not to guess its column names. Write it once you have the file and have checked its header.
+`label` is optional, and park district snapshot records also carry `scope` and `checked`.
+
+**Where the records come from**
+
+1. **State Water Board bloom reports.** `scripts/csv-to-status.mjs` reads the CSV, keeps Alameda and Contra Costa rows, and matches them to spots with the `MATCHERS` table in the script. The tier is the recommended advisory. If none was recommended, it's the advisory sign the reporter saw posted. Labels like "General awareness" become non-tier records.
+2. **East Bay Regional Park District postings.** These were copied by hand from https://ebparks.org/natural-resources/water-quality/blue-green-algae as a snapshot (`"scope": "all"`, `"checked": "2026-12-20"`). A snapshot replaces every older record for that spot.
+
+**How records combine** (in `currentAdvisories()` in `js/status.js`). State records rarely have end dates, so the app follows the state map's logic:
+- Within one case (`location`), the newest record replaces older ones. A "None" record clears the case.
+- A closed case ends on its case end date, or on its last record if it has none. Open and Ongoing cases continue.
+- Across cases, the most severe current record wins.
+
+The card's **Official records** section lists every record up to the shown date and marks the ones "In force".
+
+**To refresh**
+1. Download the current "FHAB Bloom Reports CSV" from https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec. The file name changes with each export; the spec's old link now returns 404.
+2. Run `node scripts/csv-to-status.mjs path/to/bloom-report.csv --write`. This replaces only the State Water Board records.
+3. Check the park district page and update the `"scope": "all"` records and their `checked` date by hand.
+4. To add a spot: add it to `data/spots.json` and add a matcher in `MATCHERS`. Then re-run all three scripts.
 
 ## Deploy
 
@@ -74,33 +93,37 @@ Then set `PUBLIC_URL` in `js/config.js` to the deployed address (e.g. `https://y
 
 ## Demo script (2 minutes)
 
-**Important about the weather:** `data/weather-cache.json` holds the **real** 2026 Open-Meteo archive. Real summer 2026 doesn't follow the scripted story: no week at Shinn Pond averages 90 °F, and there were light showers. For the scripted story, open the app with **`?sim=1`** (or press "Simulate heat wave" in `?debug=1`). The replay then uses the labelled synthetic summer with a 14–28 Jul heat wave. Without it, the real data still shows "Bloom conditions" at Lake Del Valle and Shadow Cliffs in mid-July.
+**About the data:** advisories are real, and so is `data/weather-cache.json` (the 2026 Open-Meteo archive). Shinn Pond is under a real Caution all year, so the scripted story now uses **Lake Anza**, which has no advisory. Real 2026 weather at Lake Anza never reached a hot week (7-day average highs peaked at 77 °F), so steps 3–4 need **`?sim=1`**. The replay then uses the labelled synthetic summer with a 14–28 Jul heat wave.
+
+Two real-data moments that need no simulation:
+- **Contra Loma Reservoir** (Antioch) has no advisory but shows real "Bloom conditions" all summer: 7-day average highs up to 96 °F and no rain.
+- **Martinez Regional Shoreline** goes from "No reports" on 1 July to **Danger** on 8 July 2026 (Bloom report 5193).
 
 Rehearsal URL: `http://localhost:8000/?sim=1&debug=1`. Before each run, press "Clear my reports" in the debug panel.
 
 1. Open the app (live mode). Map of the East Bay with coloured spots.
-2. Search "Chabot" → Enter. The card shows the status, source and the history note about three dogs.
-3. Turn on **Replay summer 2026**, set the slider to 1 July, open Shinn Pond → "No reports".
-4. Drag to 25 July → Shinn Pond turns "Bloom conditions". The meter shows "Avg high 9x°F · No rain in 7 days · Still water" with the "Simulated weather" tag.
-5. Tap "I see scum here", tick two signs, submit → Shinn Pond turns "Caution" and the toast appears.
+2. Search "Chabot" → Enter. The card shows **Danger**, posted by the park district, plus the official records and the history note about three dogs.
+3. Turn on **Replay summer 2026**, set the slider to 1 July, open Lake Anza → "No reports" (the official record says no advisory).
+4. Drag to 25 July → Lake Anza turns "Bloom conditions". The meter shows "Avg high 9x°F · No rain in 7 days · Still water" with the "Simulated weather" tag.
+5. Tap "I see scum here", tick two signs, submit → Lake Anza turns "Caution" and the toast appears.
 6. Tap the red "My dog went in" button → emergency steps with tap-to-call numbers.
 7. Open Lake Chabot → "Print a warning sign" → print preview with QR. Hold up a pre-printed copy (print it from `?spot=lake-chabot&sign=1` on the deployed site) and scan it live.
 
 ## Data sources
 
-- California State Water Board, Surface Water – Freshwater Harmful Algal Blooms, bloom reports (data.ca.gov): https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec
+- California State Water Board, Surface Water – Freshwater Harmful Algal Blooms, "FHAB Bloom Reports CSV", export of 18 Dec 2026 (data.ca.gov): https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec
 - California HABs portal: https://mywaterquality.ca.gov/habs/ (report a bloom: https://mywaterquality.ca.gov/habs/bloom-report/, hotline 1-844-729-6466)
-- East Bay Regional Park District, blue-green algae: https://ebparks.org/natural-resources/water-quality/blue-green-algae
+- East Bay Regional Park District, blue-green algae (posted advisories checked 20 Dec 2026): https://ebparks.org/natural-resources/water-quality/blue-green-algae
 - Weather: Open-Meteo (https://open-meteo.com/), forecast and historical archive APIs
 - Map tiles and water body outlines: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright)
 - Emergency guidance: Cornell Riney Canine Health Center, WSU Veterinary Hospital, CDC (harmful algal blooms and pets)
-- History notes: sources linked per spot in `data/status.json` (ABC7, NBC Bay Area, KOGO)
+- History notes: news sources for the original 8 spots (ABC7, NBC Bay Area, KOGO). For the 6 added spots, the notes summarise State Water Board records.
 
 ## How the status is decided
 
 Every number lives in `js/config.js`. The logic is in `js/status.js` (pure functions, unit-tested).
 
-1. An official advisory active on the date → its tier (Danger > Warning > Caution).
+1. An official advisory in force on the date → its tier (Danger > Warning > Caution). See "How records combine" above.
 2. Otherwise, a neighbour report within the last 7 days → **Caution**.
 3. Otherwise, a weather score ≥ 3 → **Bloom conditions**. The score has four points: +1 if the 7-day average high is ≥ 80 °F, +1 more if it's ≥ 90 °F, +1 if rain totals < 0.1 in, and +1 for still water.
 4. Otherwise → **No reports** (never "safe").

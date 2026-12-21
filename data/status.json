@@ -3,46 +3,2123 @@
     "history": "Park officials linked algae blooms here to the deaths of three dogs.",
     "historySource": "https://abc7news.com/824059/",
     "advisories": [
-      { "tier": "Caution", "start": "2026-07-10", "end": "2026-08-31", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+      {
+        "tier": "Danger",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Lake Chabot",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Lake Chabot",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "None",
+        "start": "2016-08-05",
+        "end": "2016-12-31",
+        "location": "case-30",
+        "detail": "Lake Chabot (Alameda Co)",
+        "record": "Bloom report 1427",
+        "observed": "2016-08-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2017-04-11",
+        "end": "2017-12-31",
+        "location": "case-80",
+        "detail": "Lake Chabot (Alameda Co)",
+        "record": "Bloom report 1522",
+        "observed": "2017-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2018-01-17",
+        "end": "2018-12-31",
+        "location": "case-166",
+        "detail": "Lake Chabot (Alameda Co)",
+        "record": "Bloom report 1703",
+        "observed": "2018-01-10",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-01-07",
+        "end": "2019-12-31",
+        "location": "case-267",
+        "detail": "Lake Chabot (Alameda Co)",
+        "record": "Bloom report 1885",
+        "observed": "2019-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-01-10",
+        "end": "2020-12-31",
+        "location": "case-403",
+        "detail": "Lake Chabot (Alameda Co)",
+        "record": "Bloom report 2180",
+        "observed": "2020-01-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-582",
+        "detail": "Lake Chabot",
+        "record": "Bloom report 2512",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-01-07",
+        "end": "2022-12-31",
+        "location": "case-858",
+        "detail": "lake-wide",
+        "record": "Bloom report 3281",
+        "observed": "2022-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1218",
+        "detail": "lake-wide",
+        "record": "Bloom report 3973",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-02-13",
+        "end": null,
+        "location": "case-1218",
+        "detail": "Lake Chabot",
+        "record": "Bloom report 4060",
+        "observed": "2023-02-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-04-29",
+        "end": null,
+        "location": "case-1460",
+        "detail": "Boat Launch in front of Lake Chabot Marina & Cafe",
+        "record": "Bloom report 4452",
+        "observed": "2024-04-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
     ]
   },
   "shinn-pond": {
     "history": "Dog owners were warned to keep dogs out of the water during a past bloom.",
     "historySource": "https://abc7news.com/824059/",
-    "advisories": []
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Shinn Pond",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Shinn Pond",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-12-30",
+        "end": null,
+        "location": "case-1214",
+        "detail": "Shinn Pond",
+        "record": "Bloom report 3972",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   },
   "quarry-lakes": {
     "history": "Danger advisory posted in March 2024.",
     "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
     "advisories": [
-      { "tier": "Danger", "start": "2026-07-20", "end": "2026-08-15", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Horseshoe Lake / Niles Swim Beach",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Horseshoe Lake / Niles Swim Beach",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Lago Los Osos",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Lago Los Osos",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Rainbow Lake",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Rainbow Lake",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Danger",
+        "start": "2016-03-04",
+        "end": "2016-12-31",
+        "location": "case-23",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 1423",
+        "observed": "2016-03-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2017-03-14",
+        "end": "2017-12-31",
+        "location": "case-74",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 1512",
+        "observed": "2017-03-09",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-01-17",
+        "end": "2018-12-31",
+        "location": "case-160",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 1702",
+        "observed": "2018-01-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2019-04-05",
+        "end": "2019-12-31",
+        "location": "case-262",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 1935",
+        "observed": "2019-04-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-12-31",
+        "end": "2019-12-31",
+        "location": "case-262",
+        "detail": "Quarry Lake",
+        "record": "Bloom report 2142",
+        "observed": "2019-12-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-01-10",
+        "end": "2020-12-31",
+        "location": "case-396",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 2178",
+        "observed": "2020-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-573",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 2514",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2021-09-02",
+        "end": "2021-12-31",
+        "location": "case-573",
+        "detail": "Lago Las Osos area",
+        "record": "Bloom report 3004",
+        "observed": "2021-09-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-573",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 3112",
+        "observed": "2021-12-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-04-25",
+        "end": "2022-12-31",
+        "location": "case-940",
+        "detail": "Lago Los Osos area",
+        "record": "Bloom report 3293",
+        "observed": "2022-04-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2022-05-02",
+        "end": "2022-12-31",
+        "location": "case-936",
+        "detail": "East Bay Regional Park",
+        "record": "Bloom report 3287",
+        "observed": "2022-05-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1214",
+        "detail": "Quarry Lakes",
+        "record": "Bloom report 3966",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1214",
+        "detail": "Lago Los Osos area",
+        "record": "Bloom report 3971",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2023-05-20",
+        "end": null,
+        "location": "case-1214",
+        "detail": "fisherman's gate/family area",
+        "record": "Bloom report 4114",
+        "observed": "2023-05-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-05-26",
+        "end": null,
+        "location": "case-1214",
+        "detail": "Rainbow Lake",
+        "record": "Bloom report 4139",
+        "observed": "2023-05-16",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-02-09",
+        "end": null,
+        "location": "case-1214",
+        "detail": "Horseshoe Lake (swim beach)",
+        "record": "Bloom report 4431",
+        "observed": "2024-02-09",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2026-04-09",
+        "end": null,
+        "location": "case-1708",
+        "detail": "Lago Los Osos at Alameda creek trail entrance",
+        "record": "Bloom report 5055",
+        "observed": "2026-04-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
     ]
   },
   "lake-del-valle": {
     "history": "Danger advisory posted in March 2024.",
     "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
     "advisories": [
-      { "tier": "Warning", "start": "2026-08-01", "end": "2026-08-31", "source": "East Bay Regional Park District", "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae", "demo": true }
+      {
+        "tier": "Danger",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Del Valle Boat Launch",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Del Valle Boat Launch",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Warning",
+        "start": "2016-04-28",
+        "end": "2016-12-31",
+        "location": "case-26",
+        "detail": "Lake del Valle",
+        "record": "Bloom report 1424",
+        "observed": "2016-04-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2016-12-09",
+        "end": "2016-12-31",
+        "location": "case-26",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 1507",
+        "observed": "2016-12-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-04-17",
+        "end": "2017-12-31",
+        "location": "case-78",
+        "detail": "Lake del Valle",
+        "record": "Bloom report 1525",
+        "observed": "2017-04-14",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2020-03-06",
+        "end": "2020-12-31",
+        "location": "case-399",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 2222",
+        "observed": "2020-03-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2020-05-11",
+        "end": "2020-12-31",
+        "location": "case-399",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 2238",
+        "observed": "2020-05-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-577",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 2511",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-05-14",
+        "end": "2021-12-31",
+        "location": "case-577",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 2700",
+        "observed": "2021-05-14",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-09-13",
+        "end": "2021-12-31",
+        "location": "case-577",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 3031",
+        "observed": "2021-09-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-577",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 3113",
+        "observed": "2021-12-29",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-05-02",
+        "end": "2022-12-31",
+        "location": "case-941",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 3294",
+        "observed": "2022-05-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2022-06-27",
+        "end": "2022-12-31",
+        "location": "case-941",
+        "detail": "Lake Del Valle West Beach",
+        "record": "Bloom report 3508",
+        "observed": "2022-07-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2022-06-27",
+        "end": "2022-12-31",
+        "location": "case-941",
+        "detail": "Lake Del Valle East Beach",
+        "record": "Bloom report 3509",
+        "observed": "2022-06-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-07-22",
+        "end": "2022-12-31",
+        "location": "case-941",
+        "detail": "livermore",
+        "record": "Bloom report 3597",
+        "observed": "2022-07-22",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1215",
+        "detail": "Lake Del Valle",
+        "record": "Bloom report 3967",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-06-25",
+        "end": null,
+        "location": "case-1215",
+        "detail": "West Beach",
+        "record": "Bloom report 4544",
+        "observed": "2024-06-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-07-07",
+        "end": null,
+        "location": "case-1215",
+        "detail": "East Beach",
+        "record": "Bloom report 4543",
+        "observed": "2024-06-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-08-30",
+        "end": null,
+        "location": "case-1215",
+        "detail": "boat launch",
+        "record": "Bloom report 4542",
+        "observed": "2024-06-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
     ]
   },
   "shadow-cliffs": {
     "history": "Danger advisory posted in March 2024.",
     "historySource": "https://abc7news.com/amp/post/east-bay-lakes-blue-green-algae-bloom-regional-park-district-toxic-health/14546510/",
-    "advisories": []
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Shadow Cliffs Lake",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Shadow Cliffs Lake",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "None",
+        "start": "2017-04-11",
+        "end": "2017-12-31",
+        "location": "case-85",
+        "detail": "Shadow Cliffs Lake",
+        "record": "Bloom report 1521",
+        "observed": "2017-01-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-06-12",
+        "end": "2017-12-31",
+        "location": "case-85",
+        "detail": "Shadow Cliffs Lake",
+        "record": "Bloom report 1544",
+        "observed": "2017-06-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-589",
+        "detail": "Shadow Cliffs Reservoir & Arroyo - dog access area",
+        "record": "Bloom report 2516",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-15",
+        "end": "2021-12-31",
+        "location": "case-589",
+        "detail": "Shadow Cliffs Lake",
+        "record": "Bloom report 2548",
+        "observed": "2021-01-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-03",
+        "end": "2022-12-31",
+        "location": "case-939",
+        "detail": "Shadow Cliffs Reservoir lake-wide",
+        "record": "Bloom report 3291",
+        "observed": "2022-01-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-589",
+        "detail": "& Arroyo - dog access area",
+        "record": "Bloom report 3114",
+        "observed": "2021-12-08",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-589",
+        "detail": "Shadow Cliffs Reservoir",
+        "record": "Bloom report 3115",
+        "observed": "2021-11-30",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1217",
+        "detail": "Shadow Cliffs Reservoir lake-wide",
+        "record": "Bloom report 3970",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   },
   "lake-temescal": {
     "history": "Closed to swimming for toxic algae blooms in past summers.",
     "historySource": "https://www.nbcbayarea.com/news/local/lake-temescal-in-oakland-closed-because-of-toxic-algae-bloom/67504/?amp=1",
-    "advisories": []
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Lake Temescal",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Lake Temescal",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Danger",
+        "start": "2016-08-01",
+        "end": "2016-12-31",
+        "location": "case-31",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 1440",
+        "observed": "2016-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2017-06-12",
+        "end": "2017-12-31",
+        "location": "case-81",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 1546",
+        "observed": "2017-06-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-01-05",
+        "end": "2018-12-31",
+        "location": "case-167",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 1700",
+        "observed": "2018-01-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-06-24",
+        "end": "2019-12-31",
+        "location": "case-269",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 1988",
+        "observed": "2019-06-17",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-01-10",
+        "end": "2020-12-31",
+        "location": "case-405",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 2181",
+        "observed": "2020-01-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-584",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 2515",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-584",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 3111",
+        "observed": "2021-12-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-05-02",
+        "end": "2022-12-31",
+        "location": "case-938",
+        "detail": "East Bay Regional Parks",
+        "record": "Bloom report 3290",
+        "observed": "2022-05-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1213",
+        "detail": "Lake Temescal",
+        "record": "Bloom report 3965",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-09-07",
+        "end": null,
+        "location": "case-1845",
+        "detail": "Rio Dell (more specific location pending follow up with RP)",
+        "record": "Bloom report 5344",
+        "observed": "2026-09-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   },
   "lake-anza": {
     "history": "Caution advisory posted in April 2024.",
     "historySource": "https://kogo.iheart.com/content/2024-04-09-toxic-organism-forces-closure-of-several-california-lakes",
-    "advisories": []
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Lake Anza",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Lake Anza",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "Danger",
+        "start": "2016-07-28",
+        "end": "2016-12-31",
+        "location": "case-28",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1426",
+        "observed": "2016-05-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-06-12",
+        "end": "2017-12-31",
+        "location": "case-79",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1545",
+        "observed": "2017-06-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-09-27",
+        "end": "2017-12-31",
+        "location": "case-79",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1690",
+        "observed": "2017-09-18",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-01-05",
+        "end": "2018-12-31",
+        "location": "case-165",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1699",
+        "observed": "2018-01-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-06-06",
+        "end": "2018-12-31",
+        "location": "case-165",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1748",
+        "observed": "2018-06-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-10-01",
+        "end": "2018-12-31",
+        "location": "case-165",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1872",
+        "observed": "2018-09-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2019-05-24",
+        "end": "2019-12-31",
+        "location": "case-266",
+        "detail": "Lake Anza",
+        "record": "Bloom report 1955",
+        "observed": "2019-05-13",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2020-01-10",
+        "end": "2020-12-31",
+        "location": "case-403",
+        "detail": "Lake Anza",
+        "record": "Bloom report 2179",
+        "observed": "2020-01-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-01-06",
+        "end": "2021-12-31",
+        "location": "case-581",
+        "detail": "Lake Anza",
+        "record": "Bloom report 2510",
+        "observed": "2021-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-06",
+        "end": "2022-12-31",
+        "location": "case-934",
+        "detail": "lake-wide",
+        "record": "Bloom report 3283",
+        "observed": "2022-01-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-01-01",
+        "end": null,
+        "location": "case-1216",
+        "detail": "Lake Anza",
+        "record": "Bloom report 3968",
+        "observed": "2023-01-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   },
   "alameda-lagoon": {
     "history": "A dog died after playing on the beach here in May 2025; the water was tested for toxic algae.",
     "historySource": "https://abc7news.com/post/dog-deaths-alameda-lagoon-prompts-testing-potential-toxic-algae/16524344/",
-    "advisories": []
+    "advisories": [
+      {
+        "tier": "None",
+        "label": "General awareness",
+        "start": "2026-06-28",
+        "end": null,
+        "location": "case-1301",
+        "detail": "Alameda South Shore Beach",
+        "record": "Bloom report 5267",
+        "observed": "2026-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "big-break": {
+    "history": "Danger advisories were recommended here in 2018 and 2021 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Big Break Regional Shoreline",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Big Break Regional Shoreline",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "None",
+        "start": "2016-08-17",
+        "end": "2016-12-31",
+        "location": "case-36",
+        "detail": "Big Break Regional Shoreline",
+        "record": "Bloom report 1460",
+        "observed": "2016-07-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2017-08-14",
+        "end": "2017-12-31",
+        "location": "case-98",
+        "detail": "Big Break Regional Shoreline - Kayak Launch Area",
+        "record": "Bloom report 1619",
+        "observed": "2017-08-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-06-27",
+        "end": "2018-12-31",
+        "location": "case-177",
+        "detail": "Big Break Regional Shoreline - Kayak Launch Area",
+        "record": "Bloom report 1777",
+        "observed": "2018-06-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2018-06-29",
+        "end": "2018-12-31",
+        "location": "case-177",
+        "detail": "Big Break Shoreline - Kayak Launch and Fishing Dock",
+        "record": "Bloom report 1787",
+        "observed": "2018-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-03-15",
+        "end": "2019-12-31",
+        "location": "case-286",
+        "detail": "Big Break Regional Shoreline - Kayak Launch Area",
+        "record": "Bloom report 1931",
+        "observed": "2019-03-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-01-09",
+        "end": "2020-12-31",
+        "location": "case-428",
+        "detail": "Big Break Regional Shoreline - Kayak Launch Area",
+        "record": "Bloom report 2177",
+        "observed": "2020-01-09",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2021-01-08",
+        "end": "2021-12-31",
+        "location": "case-612",
+        "detail": "Big Break Regional Shoreline",
+        "record": "Bloom report 2521",
+        "observed": "2021-01-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-01-06",
+        "end": "2022-12-31",
+        "location": "case-933",
+        "detail": "Boat launch",
+        "record": "Bloom report 3282",
+        "observed": "2022-01-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-05-18",
+        "end": "2022-12-31",
+        "location": "case-976",
+        "detail": "Big Break Regional Shoreline",
+        "record": "Bloom report 3345",
+        "observed": "2022-05-18",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2023-01-27",
+        "end": null,
+        "location": "case-1259",
+        "detail": "Boat launch",
+        "record": "Bloom report 4040",
+        "observed": "2023-01-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "contra-loma": {
+    "history": "Caution advisories were recommended here in January 2022 (State Water Board bloom records).",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "start": "2026-12-20",
+        "end": null,
+        "location": "ebrpd:Contra Loma Reservoir",
+        "scope": "all",
+        "checked": "2026-12-20",
+        "detail": "Contra Loma Reservoir",
+        "source": "East Bay Regional Park District",
+        "url": "https://ebparks.org/natural-resources/water-quality/blue-green-algae"
+      },
+      {
+        "tier": "None",
+        "start": "2020-09-04",
+        "end": "2020-12-31",
+        "location": "case-496",
+        "detail": "Contra Loma Reservoir, at Regional Park",
+        "record": "Bloom report 2446",
+        "observed": "2020-09-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2021-01-08",
+        "end": "2021-12-31",
+        "location": "case-712",
+        "detail": "at Regional Park",
+        "record": "Bloom report 2523",
+        "observed": "2021-01-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-01-03",
+        "end": "2022-12-31",
+        "location": "case-937",
+        "detail": "at Regional Park",
+        "record": "Bloom report 3288",
+        "observed": "2022-01-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-01-07",
+        "end": "2021-12-31",
+        "location": "case-712",
+        "detail": "at Regional Park",
+        "record": "Bloom report 3118",
+        "observed": "2021-12-09",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-01-27",
+        "end": null,
+        "location": "case-1258",
+        "detail": "Contra Loma  Reservoir, at Regional Park",
+        "record": "Bloom report 4039",
+        "observed": "2023-01-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "lake-merritt": {
+    "history": "Caution advisories were posted at spots all around the lake in summer 2022, and at Lakeside Park in May 2024.",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2022-05-19",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Near Light Post 82 and Cleveland Cascade at Lake Shore Ave.",
+        "record": "Bloom report 3280",
+        "observed": "2022-04-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-06-29",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Lake Merritt at beach south of Edoff Memorial Bandstand",
+        "record": "Bloom report 3493",
+        "observed": "2022-06-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-06-29",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Lake Merritt at Lakeshore Ave. near Boden Way",
+        "record": "Bloom report 3494",
+        "observed": "2022-06-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-08-05",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Lake Merritt shoreline between 1200 and 1400 Lakeshore Avenue",
+        "record": "Bloom report 3609",
+        "observed": "2022-08-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-08-25",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Lake Merritt Boating Center",
+        "record": "Bloom report 3657",
+        "observed": "2022-08-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2022-08-29",
+        "end": "2022-12-31",
+        "location": "case-1119",
+        "detail": "Lake Merritt Ampitheater",
+        "record": "Bloom report 3726",
+        "observed": "2022-08-29",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2022-11-22",
+        "end": "2022-11-28",
+        "location": "case-1119",
+        "detail": "Rotary Nature Center",
+        "record": "Bloom report 3793",
+        "observed": "2022-11-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-06-09",
+        "end": null,
+        "location": "case-1315",
+        "detail": "Lake Merritt Boating Center (204LME025)",
+        "record": "Bloom report 4155",
+        "observed": "2023-05-31",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-06-09",
+        "end": null,
+        "location": "case-1315",
+        "detail": "at Lakeshore Ave. near Chalet (204LME010)",
+        "record": "Bloom report 4156",
+        "observed": "2023-05-31",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2023-09-07",
+        "end": null,
+        "location": "case-1315",
+        "detail": "Lake Merritt at Bandstand Beach",
+        "record": "Bloom report 4378",
+        "observed": "2023-08-29",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2024-03-15",
+        "end": null,
+        "location": "case-1315",
+        "detail": "Glen Echo arm",
+        "record": "Bloom report 4436",
+        "observed": "2024-03-14",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-05-31",
+        "end": null,
+        "location": "case-1315",
+        "detail": "Lakeside Park",
+        "record": "Bloom report 4503",
+        "observed": "2024-05-23",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2025-06-27",
+        "end": null,
+        "location": "case-1315",
+        "detail": "Rocky Shore Nature Center (204LME200)",
+        "record": "Bloom report 4877",
+        "observed": "2025-06-19",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "berkeley-aquatic-park": {
+    "history": "A Caution advisory was recommended at the north end of the main lagoon in October 2024.",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "None",
+        "label": "Visual observation",
+        "start": "2023-02-10",
+        "end": "2023-02-10",
+        "location": "case-1268",
+        "detail": "aquatic park",
+        "record": "Bloom report 4055",
+        "observed": "2023-02-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "Algal mat alert sign",
+        "start": "2023-05-10",
+        "end": null,
+        "location": "case-1283",
+        "detail": "Southwest shorline of Berkeley Aquatic Park",
+        "record": "Bloom report 4092",
+        "observed": "2023-05-08",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-10-08",
+        "end": null,
+        "location": "case-1283",
+        "detail": "N. end of main lagoon at foot of Addison St., Strawberry Creek link pipe",
+        "record": "Bloom report 4722",
+        "observed": "2024-10-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "martinez-shoreline": {
+    "history": "A Danger advisory was recommended at Martinez Marina on 8 July 2026, then a Caution for the shoreline park from 24 July 2026.",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Caution",
+        "start": "2019-08-22",
+        "end": "2019-12-31",
+        "location": "case-264",
+        "detail": "Martinez Marina",
+        "record": "Bloom report 2066",
+        "observed": "2019-08-22",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2024-07-26",
+        "end": "2024-08-02",
+        "location": "case-1535",
+        "detail": "Martinez, CA",
+        "record": "Bloom report 4637",
+        "observed": "2024-07-26",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2025-08-01",
+        "end": null,
+        "location": "case-1653",
+        "detail": "Martinez Marina Delta area",
+        "record": "Bloom report 4935",
+        "observed": "2025-08-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2025-08-21",
+        "end": null,
+        "location": "case-1653",
+        "detail": "eastern side by parking lot",
+        "record": "Bloom report 4958",
+        "observed": "2025-08-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2025-08-21",
+        "end": null,
+        "location": "case-1653",
+        "detail": "western side by \"no dog park\"",
+        "record": "Bloom report 4959",
+        "observed": "2025-08-20",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2026-07-08",
+        "end": null,
+        "location": "case-1653",
+        "detail": "Martinez Marina at Radke Martinez Regional Shoreline",
+        "record": "Bloom report 5193",
+        "observed": "2026-07-07",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-07-24",
+        "end": null,
+        "location": "case-1786",
+        "detail": "Radke Martinez Regional Shoreline Park",
+        "record": "Bloom report 5213",
+        "observed": "2026-07-13",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
+  },
+  "discovery-bay": {
+    "history": "Danger advisories were recommended in Discovery Bay's waterways in most summers since 2017; in June 2026 a Danger sign was reported at Willow Lake.",
+    "historySource": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec",
+    "advisories": [
+      {
+        "tier": "Warning",
+        "start": "2016-07-18",
+        "end": "2016-12-31",
+        "location": "case-38",
+        "detail": "Discovery Bay",
+        "record": "Bloom report 1418",
+        "observed": "2016-07-15",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2017-06-02",
+        "end": "2017-12-31",
+        "location": "case-101",
+        "detail": "Discovery Bay near Willow Lake Rd between Drakes Court and Starboard Drive",
+        "record": "Bloom report 1539",
+        "observed": "2017-06-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-06-19",
+        "end": "2017-12-31",
+        "location": "case-101",
+        "detail": "Discovery Bay near Newport Drive",
+        "record": "Bloom report 1565",
+        "observed": "2017-06-19",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2017-07-21",
+        "end": "2017-12-31",
+        "location": "case-102",
+        "detail": "Cabrillo Bay, near Discovery Bay",
+        "record": "Bloom report 1589",
+        "observed": "2017-07-21",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-06-04",
+        "end": "2018-12-31",
+        "location": "case-179",
+        "detail": "Driftwood Bay inside Discovery Bay",
+        "record": "Bloom report 1743",
+        "observed": "2018-05-31",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-07-11",
+        "end": "2018-12-31",
+        "location": "case-179",
+        "detail": "Discovery Bay, near Capstan Place",
+        "record": "Bloom report 1802",
+        "observed": "2018-07-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2018-07-11",
+        "end": "2018-12-31",
+        "location": "case-179",
+        "detail": "Discovery Bay - Multiple Locations Within Entire Bay",
+        "record": "Bloom report 1805",
+        "observed": "2018-06-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - E Dock at Yacht Harbor",
+        "record": "Bloom report 1917",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Boardwalk Grill in Yacht Harbor",
+        "record": "Bloom report 1918",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Fuel Pump Area in Yacht Harbor",
+        "record": "Bloom report 1919",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Cabrillo Bay (5115 to 5135 Cabrillo Point)",
+        "record": "Bloom report 1920",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Sand Bay (along Sand Point Rd)",
+        "record": "Bloom report 1921",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - First Cove (Surfside Court)",
+        "record": "Bloom report 1922",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Windward Bay (2015-2079 Newport Drive)",
+        "record": "Bloom report 1923",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Windward Bay (4011 Capstan Place)",
+        "record": "Bloom report 1924",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Windward Bay (South Newport Drive)",
+        "record": "Bloom report 1925",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Fish Bay (Clipper Drive)",
+        "record": "Bloom report 1926",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Rendevous Cove (Cove Court)",
+        "record": "Bloom report 1927",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-02-21",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Dolphin Cove (Seal Way)",
+        "record": "Bloom report 1928",
+        "observed": "2019-02-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-06-19",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay Reef Cove and Bullfrog Marina Middle River",
+        "record": "Bloom report 1984",
+        "observed": "2019-05-02",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay - Discovery Pt (5025-5055)",
+        "record": "Bloom report 2012",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Marina Circle",
+        "record": "Bloom report 2013",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Double Point Wy",
+        "record": "Bloom report 2014",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Newport Dr (1817-1871)",
+        "record": "Bloom report 2015",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Newport Dr (2115-2199)",
+        "record": "Bloom report 2016",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Clipper Dr (4441-4461)",
+        "record": "Bloom report 2017",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, Clipper Dr (4601-4641)",
+        "record": "Bloom report 2018",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "start": "2019-07-09",
+        "end": "2019-12-31",
+        "location": "case-289",
+        "detail": "Discovery Bay, 790 Beaver Ln",
+        "record": "Bloom report 2019",
+        "observed": "2019-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2020-06-02",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, Cypress Channel",
+        "record": "Bloom report 2265",
+        "observed": "2020-05-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-06-04",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, Indian Bay",
+        "record": "Bloom report 2266",
+        "observed": "2020-06-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2020-06-05",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, Reef Cove",
+        "record": "Bloom report 2267",
+        "observed": "2020-06-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2020-06-05",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, at yacht harbor",
+        "record": "Bloom report 2269",
+        "observed": "2020-06-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-06-06",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, Starboard Bay",
+        "record": "Bloom report 2270",
+        "observed": "2020-05-31",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-06-19",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, at Windward Bay",
+        "record": "Bloom report 2279",
+        "observed": "2020-06-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2020-07-24",
+        "end": "2020-12-31",
+        "location": "case-433",
+        "detail": "Discovery Bay, at Beacon Bay",
+        "record": "Bloom report 2339",
+        "observed": "2020-07-24",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-05-03",
+        "end": "2021-12-31",
+        "location": "case-617",
+        "detail": "Marina",
+        "record": "Bloom report 2671",
+        "observed": "2021-04-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2021-06-02",
+        "end": "2021-12-31",
+        "location": "case-617",
+        "detail": "near Newport Drive and 4004 Capstan Place",
+        "record": "Bloom report 2741",
+        "observed": "2021-05-29",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-06-04",
+        "end": "2021-12-31",
+        "location": "case-617",
+        "detail": "near Clipper Dr. and Cypress Point",
+        "record": "Bloom report 2745",
+        "observed": "2021-06-03",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Warning",
+        "start": "2021-06-11",
+        "end": "2021-12-31",
+        "location": "case-617",
+        "detail": "Yacht Club/Boardwalk Grill",
+        "record": "Bloom report 2764",
+        "observed": "2021-06-09",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2021-10-01",
+        "end": "2021-12-31",
+        "location": "case-721",
+        "detail": "cove in between driftwood and monterey",
+        "record": "Bloom report 3068",
+        "observed": "2021-10-01",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2022-06-15",
+        "end": null,
+        "location": "case-1052",
+        "detail": "numerous locations in Discovery Bay",
+        "record": "Bloom report 3474",
+        "observed": "2022-06-06",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-06-07",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Driftwood Bay, near 4313 Monterey Court",
+        "record": "Bloom report 4509",
+        "observed": "2024-06-05",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-06-11",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Seal Bay, Discovery Bay Blvd",
+        "record": "Bloom report 4520",
+        "observed": "2024-06-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-06-12",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Clipper Drive and Reef Court in Discovery Bay",
+        "record": "Bloom report 4524",
+        "observed": "2024-06-10",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-06-27",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Bolinas Place, Lighthouse Bay",
+        "record": "Bloom report 4537",
+        "observed": "2024-06-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-06-27",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Orwood Old River Railroad inlet",
+        "record": "Bloom report 4538",
+        "observed": "2024-06-27",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Newport Lane and Kellogg Creek",
+        "record": "Bloom report 4551",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Warning",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Reef Court and Reef cove/Cypress Channel",
+        "record": "Bloom report 4553",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Seal Way near gas station and Cypress Channel",
+        "record": "Bloom report 4554",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Kellogg Creek bridge at Newport Drive (544CCC014)",
+        "record": "Bloom report 4555",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Discovery Bay Yacht Club marina (544CCC005)",
+        "record": "Bloom report 4556",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-07-03",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Discovery bay Marina private NE area of town (544CCC022)",
+        "record": "Bloom report 4557",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-07-04",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Lighthouse Pl & Newport",
+        "record": "Bloom report 4559",
+        "observed": "2024-07-04",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Warning",
+        "start": "2024-07-08",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Lighthouse Place and Cypress Channel",
+        "record": "Bloom report 4570",
+        "observed": "2024-06-28",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "None",
+        "label": "Visual observation",
+        "start": "2024-07-10",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Lighthouse Bay",
+        "record": "Bloom report 4577",
+        "observed": "2024-07-10",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2024-07-11",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Windward Point and driftwood bay",
+        "record": "Bloom report 4588",
+        "observed": "2024-07-11",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2024-08-01",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Willow Lake - Town Dock",
+        "record": "Bloom report 4640",
+        "observed": "2024-07-25",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2025-07-28",
+        "end": null,
+        "location": "case-1650",
+        "detail": "Willow Lake",
+        "record": "Bloom report 4926",
+        "observed": "2025-07-18",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Danger",
+        "start": "2026-06-08",
+        "end": null,
+        "location": "case-1650",
+        "detail": "Willow Lake",
+        "record": "Bloom report 5116",
+        "observed": "2026-05-31",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-07-08",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Carillo Bay",
+        "record": "Bloom report 5194",
+        "observed": "2026-07-08",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      },
+      {
+        "tier": "Caution",
+        "start": "2026-07-24",
+        "end": null,
+        "location": "case-1269",
+        "detail": "Bar and Grill",
+        "record": "Bloom report 5220",
+        "observed": "2026-07-15",
+        "source": "State Water Board record",
+        "url": "https://data.ca.gov/dataset/ab672540-aecd-42f1-9b05-9aad326f97ec"
+      }
+    ]
   }
 }

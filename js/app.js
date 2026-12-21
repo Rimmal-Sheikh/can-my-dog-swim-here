@@ -4,7 +4,7 @@ import { getStatus, fmtDate, fmtDateLong } from './status.js';
 import { liveWeather, replayWeather, loadWeatherCache, heatWaveWindow, todayISO } from './weather.js';
 import { createStore, makeReport, photos } from './reports.js';
 import { createReplay, sliderMax, dateToIndex } from './replay.js';
-import { initMap, drawSpots, colourSpots, flyToSpot, showYou, renderLegend, invalidateMap } from './map.js';
+import { initMap, drawSpots, colourSpots, flyToSpot, showYou, renderLegend, invalidateMap, fitAll } from './map.js';
 import { initSheet, openSheet, updateSheet, closeSheet, isOpen, renderCard, renderReportForm, renderList } from './panel.js';
 import { initEmergency, openEmergency, isEmergencyOpen } from './emergency.js';
 import { initSign, openSign, isSignOpen, spotUrl } from './sign.js';
@@ -105,7 +105,7 @@ function cardHtml(spotId, afterReport = false) {
   const spot = spotById(spotId);
   const sd = state.statusData[spotId] || {};
   return renderCard(spot, state.statuses[spotId], state.weather[spotId], {
-    history: sd.history, historySource: sd.historySource, asOf: asOf(),
+    history: sd.history, historySource: sd.historySource, asOf: asOf(), advisories: sd.advisories || [],
     weatherState: state.weatherState[spotId], afterReport,
   });
 }
@@ -358,6 +358,7 @@ async function boot() {
   $('near-me').addEventListener('click', nearMe);
   $('list-toggle').addEventListener('click', () => (isOpen() && state.view?.type === 'list' ? closeSheet() : openList()));
   syncTopbarHeight();
+  fitAll(spots);
 
   // ?replay=2026-07-25 starts in replay mode on that date (handy for rehearsals)
   const rp = params.get('replay');

@@ -45,6 +45,30 @@ export function weatherScore(days, waterType) {
   return { score, reasons, avgHighF: avg, totalRainIn: rain };
 }
 
+// ---------- official records ----------
+/**
+ * The official records in force on asOf.
+ * - A record applies from `start`, until `end` if given (state records usually have none).
+ * - Records share a `location` (e.g. a state case id): the newest one there replaces older ones,
+ *   even if it is less severe or says "None".
+ * - A record with scope "all" (a park-district snapshot of everything posted on a date)
+ *   replaces every older record for the spot.
+ * Records without a location are independent.
+ */
+export function currentAdvisories(advisories, asOf) {
+  let live = advisories.filter((a) => a.start && a.start <= asOf && (!a.end || asOf <= a.end));
+  const snap = live.filter((a) => a.scope === 'all').map((a) => a.start).sort().at(-1);
+  if (snap) live = live.filter((a) => a.start >= snap);
+  const byLoc = new Map();
+  live.forEach((a, i) => {
+    const key = a.location ? `loc:${a.location}` : `idx:${i}`;
+    const prev = byLoc.get(key);
+    if (!prev || a.start > prev[0].start) byLoc.set(key, [a]);
+    else if (a.start === prev[0].start) prev.push(a);
+  });
+  return [...byLoc.values()].flat();
+}
+
 // ---------- status ----------
 /**
  * Precedence: active official advisory > recent community report (Caution) >
@@ -53,15 +77,16 @@ export function weatherScore(days, waterType) {
 export function getStatus({ spotId, asOf, advisories = [], communityReports = [], weatherDays = null, waterType }) {
   const weather = weatherDays && weatherDays.length ? weatherScore(weatherDays, waterType) : null;
 
-  // 1. official advisories active on asOf (inclusive)
-  const active = advisories
-    .filter((a) => a.start <= asOf && asOf <= a.end && rank(a.tier) !== -1)
+  // 1. official advisories current on asOf
+  const current = currentAdvisories(advisories, asOf);
+  const active = current
+    .filter((a) => rank(a.tier) !== -1 && a.tier !== 'Bloom conditions' && a.tier !== 'No reports')
     .sort((a, b) => rank(a.tier) - rank(b.tier) || (a.start < b.start ? 1 : -1));
   if (active.length) {
     const a = active[0];
     return {
       tier: a.tier,
-      reason: `${a.tier} advisory · ${a.source} · ${fmtDate(a.start)}`,
+      reason: `${a.tier} advisory · ${a.source} · ${a.checked ? `posted as of ${fmtDate(a.checked)}` : `${a.end ? '' : 'since '}${fmtDate(a.start)}`}`,
       sourceLabel: a.source,
       sourceUrl: a.url || null,
       isDemo: !!a.demo,
@@ -69,6 +94,8 @@ export function getStatus({ spotId, asOf, advisories = [], communityReports = []
       kind: 'official',
     };
   }
+  // the latest official word may be "no advisory": keep it for the No reports reason
+  const officialNone = current.filter((a) => a.tier === 'None').sort((a, b) => (a.start < b.start ? 1 : -1))[0] || null;
 
   // 2. community report within the last N days (inclusive), not in the future
   const recent = communityReports
@@ -107,9 +134,11 @@ export function getStatus({ spotId, asOf, advisories = [], communityReports = []
   // 4. lowest tier: never "safe"
   return {
     tier: 'No reports',
-    reason: COPY.noReportsReason,
-    sourceLabel: null,
-    sourceUrl: null,
+    reason: officialNone
+      ? `${officialNone.label || 'No advisory posted'} · ${officialNone.source} · ${officialNone.checked ? `as of ${fmtDate(officialNone.checked)}` : `${officialNone.end ? '' : 'since '}${fmtDate(officialNone.start)}`}`
+      : COPY.noReportsReason,
+    sourceLabel: officialNone ? officialNone.source : null,
+    sourceUrl: officialNone ? officialNone.url || null : null,
     isDemo: false,
     weather,
     kind: 'none',

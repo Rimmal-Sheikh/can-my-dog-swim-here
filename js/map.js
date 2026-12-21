@@ -58,6 +58,7 @@ export function drawSpots(spots, geojson, onSelect) {
     layersBySpot.set(spot.id, layers);
     namesBySpot.set(spot.id, spot.name);
   }
+
 }
 
 export function colourSpots(statusById) {
@@ -71,6 +72,13 @@ export function colourSpots(statusById) {
       layer.setTooltipContent(`${namesBySpot.get(spotId)} — ${tier}`);
     }
   }
+}
+
+/** Fit every spot in view (call after layout has settled). */
+export function fitAll(spots) {
+  if (!map || spots.length < 2) return;
+  map.invalidateSize();
+  map.fitBounds(L.latLngBounds(spots.map((s) => [s.lat, s.lng])), { padding: [28, 28], animate: false });
 }
 
 export function invalidateMap() { if (map) map.invalidateSize(); }
