@@ -38,13 +38,16 @@ node --test
 
 ## Scripts
 
-All three are Node 18+ with no dependencies.
+All four are Node 18+ with no dependencies.
 
 ```bash
 node scripts/csv-to-status.mjs bloom-report.csv --write   # state bloom records → data/status.json
 node scripts/fetch-weather.mjs       # Open-Meteo archive, 24 Jun–31 Aug 2026 → data/weather-cache.json
 node scripts/fetch-waterbodies.mjs   # OpenStreetMap outlines via Overpass → data/waterbodies.geojson
+node scripts/stamp.mjs               # REQUIRED before every deploy: fingerprints js/, css/, data/ into index.html
 ```
+
+**Why `stamp.mjs`:** GitHub Pages lets browsers cache files for 10 minutes. Without fingerprints, a visitor right after a deploy could get new code with old modules or data, and the app can break. `stamp.mjs` puts a content hash on every URL (an import map for modules, `window.ASSET_V` for data, plus `modulepreload` so modules download in parallel). `node --test` fails if you forget to run it.
 
 - `fetch-weather.mjs` must be re-run whenever a spot's coordinates change. The browser never calls the archive API.
 - `fetch-waterbodies.mjs` retries with backoff when Overpass is busy (HTTP 429/502/504 are common). **Manual fallback:** open https://overpass-turbo.eu, paste the query from the script (`QUERY`), Export → GeoJSON, save as `data/waterbodies.geojson`, then run `node scripts/fetch-waterbodies.mjs --from-file data/waterbodies.geojson` to tag features with `spotId` and drop the rest.

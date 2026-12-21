@@ -1,5 +1,6 @@
 // Weather: live Open-Meteo (cached 1 h), replay from data/weather-cache.json,
 // and a deterministic synthetic fallback so the demo never breaks.
+import { assetUrl } from './assets.js';
 import { WEATHER, DATES } from './config.js';
 import { addDays, daysBetween } from './status.js';
 
@@ -56,7 +57,7 @@ let replayCache = null;
 export async function loadWeatherCache() {
   if (replayCache) return replayCache;
   try {
-    const r = await fetch('data/weather-cache.json');
+    const r = await fetch(assetUrl('data/weather-cache.json'));
     if (!r.ok) throw new Error(String(r.status));
     replayCache = await r.json();
   } catch {

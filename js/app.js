@@ -1,6 +1,7 @@
 // Boot, wiring and routing (?spot=id deep links, ?debug=1, ?replay=YYYY-MM-DD).
 import { TIERS, COPY, COMMUNITY } from './config.js';
 import { getStatus, fmtDate, fmtDateLong } from './status.js';
+import { assetUrl } from './assets.js';
 import { liveWeather, replayWeather, loadWeatherCache, heatWaveWindow, todayISO } from './weather.js';
 import { createStore, makeReport, photos } from './reports.js';
 import { createReplay, sliderMax, dateToIndex } from './replay.js';
@@ -333,9 +334,9 @@ function initKeys() {
 // ---------- boot ----------
 async function boot() {
   const [spots, statusData, geojson] = await Promise.all([
-    loadJSON('data/spots.json', []),
-    loadJSON('data/status.json', {}),
-    loadJSON('data/waterbodies.geojson', null),
+    loadJSON(assetUrl('data/spots.json'), []),
+    loadJSON(assetUrl('data/status.json'), {}),
+    loadJSON(assetUrl('data/waterbodies.geojson'), null),
     loadWeatherCache(),
   ]);
   state.spots = spots;
